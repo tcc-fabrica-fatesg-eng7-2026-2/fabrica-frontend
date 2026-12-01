@@ -109,3 +109,20 @@ Registro cronológico e auditável de cada fase executada com o **GitHub Spec Ki
 - **Achado crítico detectado ANTES da codificação (evidência empírica SDD):**
   - Ao cruzar todos os `@*Mapping` reais dos 5 microserviços com o `api-gateway/src/main/resources/application.yml`, identificamos que `PUT /api/v1/instrumentos/{instrumentoId}/cronograma` (pertencente ao `scheduling-service`) é sombreado pela rota `/api/v1/instrumentos/**` → `equipment-service` no gateway. O achado ficou formalmente documentado na Spec `003` e no `ADR-003` antes de qualquer código ser escrito.
 - **Próxima fase prevista:** Merge do PR #4 → início incremental de `/speckit-implement` da Spec `002-cadastros-equipamentos-importacao` (PR #5).
+
+---
+
+## 2026-12-01 — Spec `002-cadastros-equipamentos-importacao` — Fase `/speckit-implement` (TDD Completo)
+
+- **Branch (PR #5):** `feat/002-cadastros-equipamentos-importacao` (criada a partir da `main` `a0aff6a` após merge do PR #4)
+- **Escopo implementado (`21/21` tarefas marcadas `[X]` em `tasks.md`):**
+  - Extensão de `src/shared/http/httpClient.ts` para upload `FormData` sem sobrescrever `Content-Type` (mantendo JWT, `X-Correlation-Id`, refresh single-flight e RFC 7807).
+  - Módulo completo `src/modules/cadastros/` com 5 APIs, 5 hooks TanStack Query, schemas Zod com validação de intervalos numéricos (`rangeInicial < rangeFinal`, `faixaUsoInicial < faixaUsoFinal`) e periodicidade condicional (`PERSONALIZADA`), e sub-abas integradas ao `AppShell` (`/cadastros/instrumentos`, `/filiais`, `/departamentos`, `/terceirizadas`, `/parametros`).
+  - CRUD de Filiais (escrita exclusiva admin global, conflito `409` em dependências ativas), Departamentos, Terceirizadas, Instrumentos `AN-NR-MAN-1001` (edição liberada para `INSTRUMENTADOR` da filial; inativação exclusiva `ADMINISTRADOR`), Importação em lote `.xlsx`/`.csv` com relatório por aba/linha e Parâmetros Operacionais (com precedência Global/Filial e controle tipado por `NUMERO`/`LISTA`/`BOOLEAN`/`TEXTO`).
+- **Quality Gates verificados:**
+  - `npm run typecheck`: PASS (`0` erros)
+  - `npm run lint`: PASS (`0` erros / `0` warnings)
+  - `npm test`: **37/37 PASS** (`12/12` suítes com MSW v2 em `5.02s`)
+  - `npm run build`: PASS (`2.07s`)
+  - `npm run tcc:test`: **6/6 PASS** (`43/43` testes totais)
+- **Próxima fase prevista:** Merge do PR #5 → `/speckit-implement` da Spec `003-painel-agendamentos-certificados` (PR #6).

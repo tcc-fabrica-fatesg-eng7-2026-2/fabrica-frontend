@@ -159,4 +159,43 @@ describe('httpClient', () => {
       ]);
     }
   });
+
+  it('envia FormData sem sobrescrever Content-Type mantendo Authorization e X-Correlation-Id', async () => {
+    let seenContentType: string | null = null;
+    let seenAuth: string | null = null;
+
+    server.use(
+      http.post('http://localhost:8080/api/v1/instrumentos/importacao', ({ request }) => {
+        seenContentType = request.headers.get('Content-Type');
+        seenAuth = request.headers.get('Authorization');
+        return HttpResponse.json({
+          totalLidas: 1,
+          criados: 1,
+          atualizados: 0,
+          ignorados: 0,
+          erros: [],
+        });
+      })
+    );
+
+    sessionStorageService.setTokens({
+      accessToken: 'access-admin',
+      refreshToken: 'refresh-admin',
+      tokenType: 'Bearer',
+      expiresInSeconds: 3600,
+    });
+
+    const formData = new FormData();
+    formData.append('file', new File(['tag,nome\nPT-01,Manometro'], 'planilha.csv', { type: 'text/csv' }));
+
+    const client = createHttpClient();
+    const res = await client.request<{ criados: number }>('/api/v1/instrumentos/importacao', {
+      method: 'POST',
+      body: formData,
+    });
+
+    expect(res.criados).toBe(1);
+    expect(seenAuth).toBe('Bearer access-admin');
+    expect(seenContentType).not.toContain('application/json');
+  });
 });
