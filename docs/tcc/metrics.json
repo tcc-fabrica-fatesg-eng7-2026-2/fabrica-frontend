@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "project": "fabrica-frontend",
   "methodology": "Spec-Driven Development (GitHub Spec Kit)",
-  "updatedAt": "2026-12-01T20:55:57.898Z",
+  "updatedAt": "2026-12-01T22:15:26.046Z",
   "entries": [
     {
       "id": "LOG-1796145905792",
@@ -174,9 +174,28 @@
       "testsTotal": 54,
       "testsPassed": 54,
       "notes": "Implementacao TDD completa da Spec 004 (13/13 tasks, Integracoes Metrika/ERP, Notificacoes e Canais Externos)"
+    },
+    {
+      "id": "LOG-1796163326046",
+      "timestamp": "2026-12-01T22:15:26.046Z",
+      "date": "2026-12-01",
+      "spec": "005-hardening-observabilidade-e2e",
+      "phase": "implement",
+      "model": "Gemini (Antigravity CLI)",
+      "estimationMode": "reported",
+      "prompts": 1,
+      "inputTokens": 42611,
+      "outputTokens": 13269,
+      "cachedTokens": 1747945,
+      "reasoningTokens": 0,
+      "totalTokens": 55880,
+      "artifacts": 11,
+      "testsTotal": 57,
+      "testsPassed": 57,
+      "notes": "Implementacao TDD completa da Spec 005 (7/7 tasks: ErrorBoundary, copia X-Correlation-Id, CI GitHub Actions com Docker build, regressao E2E e consolidacao final TCC)"
     }
   ],
   "transcriptCheckpoints": {
-    "0c16bed1-1e51-4052-8408-a0db64345cbb": 676
+    "0c16bed1-1e51-4052-8408-a0db64345cbb": 719
   }
 }

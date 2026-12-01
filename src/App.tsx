@@ -21,6 +21,7 @@ import { OverviewPage } from './modules/iam/pages/OverviewPage';
 import { ProfilePage } from './modules/iam/pages/ProfilePage';
 import { IntegracoesPage } from './modules/integracoes/pages/IntegracoesPage';
 import { NotificacoesPage } from './modules/notificacoes/pages/NotificacoesPage';
+import { ErrorBoundary } from './shared/components/ErrorBoundary';
 import { ToastProvider } from './shared/components/ToastProvider';
 import { AppShell } from './shared/layout/AppShell';
 
@@ -85,14 +86,16 @@ export function AppRoutes() {
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <ToastProvider>
-        <BrowserRouter>
-          <AuthProvider>
-            <AppRoutes />
-          </AuthProvider>
-        </BrowserRouter>
-      </ToastProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <ToastProvider>
+          <BrowserRouter>
+            <AuthProvider>
+              <AppRoutes />
+            </AuthProvider>
+          </BrowserRouter>
+        </ToastProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
