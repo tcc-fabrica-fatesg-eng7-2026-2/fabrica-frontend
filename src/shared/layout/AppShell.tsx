@@ -9,6 +9,7 @@ import {
   Menu,
   UserCircle2,
   Users,
+  Webhook,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -32,12 +33,10 @@ const ACTIVE_NAV_ITEMS: ActiveNavItem[] = [
   { to: '/agendamentos', label: 'Agendamentos', icon: CalendarClock },
   { to: '/certificados', label: 'Certificados', icon: FileCheck2 },
   { to: '/cadastros', label: 'Filiais e Equipamentos', icon: Building2 },
+  { to: '/integracoes', label: 'Integrações', icon: Webhook },
+  { to: '/notificacoes', label: 'Notificações', icon: Bell },
   { to: '/instrumentadores', label: 'Instrumentadores', icon: Users },
   { to: '/perfil', label: 'Meu Perfil', icon: UserCircle2 },
-];
-
-const UPCOMING_NAV_ITEMS = [
-  { label: 'Integrações e Notificações', icon: Bell, spec: 'Spec 004' },
 ];
 
 export function AppShell() {
@@ -92,30 +91,6 @@ export function AppShell() {
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{item.label}</span>
               </NavLink>
-            );
-          })}
-        </div>
-
-        <div className="space-y-1">
-          <p className="px-3 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-            Próximas Entregas
-          </p>
-          {UPCOMING_NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.label}
-                aria-disabled="true"
-                className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-slate-500"
-              >
-                <span className="flex items-center gap-3 truncate">
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{item.label}</span>
-                </span>
-                <span className="shrink-0 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
-                  Em breve
-                </span>
-              </div>
             );
           })}
         </div>

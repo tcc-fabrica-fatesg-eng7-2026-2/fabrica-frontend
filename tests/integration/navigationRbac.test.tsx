@@ -5,7 +5,7 @@ import { renderApp } from '../../src/test/renderWithProviders';
 import { sessionStorageService } from '../../src/modules/iam/storage/sessionStorage';
 
 describe('US2 — Navegação Corporativa Adaptada ao Perfil e Filial', () => {
-  it('exibe identidade, perfil Administrador, Acesso Global e modulos futuros Em breve no shell', async () => {
+  it('exibe identidade, perfil Administrador, Acesso Global e todos os modulos ativos no shell', async () => {
     sessionStorageService.setTokens({
       accessToken: 'access-admin',
       refreshToken: 'refresh-admin',
@@ -18,7 +18,9 @@ describe('US2 — Navegação Corporativa Adaptada ao Perfil e Filial', () => {
     expect(await screen.findByRole('heading', { name: /visão geral/i })).toBeInTheDocument();
     expect(screen.getAllByText('Administrador Global').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Acesso Global').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/em breve/i).length).toBeGreaterThanOrEqual(1);
+    const nav = screen.getByRole('navigation', { name: /navegação principal/i });
+    expect(within(nav).getByRole('link', { name: /integrações/i })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: /notificações/i })).toBeInTheDocument();
   });
 
   it('exibe Meu Perfil completo em modo leitura sem expor senha', async () => {

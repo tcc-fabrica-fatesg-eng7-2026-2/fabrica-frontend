@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "project": "fabrica-frontend",
   "methodology": "Spec-Driven Development (GitHub Spec Kit)",
-  "updatedAt": "2026-12-01T20:38:23.327Z",
+  "updatedAt": "2026-12-01T20:55:57.898Z",
   "entries": [
     {
       "id": "LOG-1796145905792",
@@ -155,9 +155,28 @@
       "testsTotal": 49,
       "testsPassed": 49,
       "notes": "Implementacao TDD completa da Spec 003 (19/19 tasks, Painel, Agendamentos, Certificados e PDF Blob)"
+    },
+    {
+      "id": "LOG-1796158557897",
+      "timestamp": "2026-12-01T20:55:57.897Z",
+      "date": "2026-12-01",
+      "spec": "004-integracoes-notificacoes",
+      "phase": "implement",
+      "model": "Gemini (Antigravity CLI)",
+      "estimationMode": "reported",
+      "prompts": 1,
+      "inputTokens": 252799,
+      "outputTokens": 50894,
+      "cachedTokens": 2232316,
+      "reasoningTokens": 0,
+      "totalTokens": 303693,
+      "artifacts": 20,
+      "testsTotal": 54,
+      "testsPassed": 54,
+      "notes": "Implementacao TDD completa da Spec 004 (13/13 tasks, Integracoes Metrika/ERP, Notificacoes e Canais Externos)"
     }
   ],
   "transcriptCheckpoints": {
-    "0c16bed1-1e51-4052-8408-a0db64345cbb": 543
+    "0c16bed1-1e51-4052-8408-a0db64345cbb": 676
   }
 }

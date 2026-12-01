@@ -19,6 +19,8 @@ import { LoginPage } from './modules/iam/pages/LoginPage';
 import { NotFoundPage } from './modules/iam/pages/NotFoundPage';
 import { OverviewPage } from './modules/iam/pages/OverviewPage';
 import { ProfilePage } from './modules/iam/pages/ProfilePage';
+import { IntegracoesPage } from './modules/integracoes/pages/IntegracoesPage';
+import { NotificacoesPage } from './modules/notificacoes/pages/NotificacoesPage';
 import { ToastProvider } from './shared/components/ToastProvider';
 import { AppShell } from './shared/layout/AppShell';
 
@@ -44,6 +46,8 @@ export function AppRoutes() {
           <Route path="/painel" element={<PainelVencimentosPage />} />
           <Route path="/agendamentos" element={<AgendamentosPage />} />
           <Route path="/certificados" element={<CertificadosPage />} />
+          <Route path="/integracoes" element={<IntegracoesPage />} />
+          <Route path="/notificacoes" element={<NotificacoesPage />} />
           <Route path="/perfil" element={<ProfilePage />} />
           <Route path="/acesso-negado" element={<ForbiddenPage />} />
           <Route path="/cadastros" element={<CadastrosLayoutPage />}>

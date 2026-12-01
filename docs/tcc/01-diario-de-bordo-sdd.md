@@ -146,3 +146,24 @@ Registro cronológico e auditável de cada fase executada com o **GitHub Spec Ki
   - `npm run build`: PASS (`vite build` em `2.02s`)
   - `npm run tcc:test`: **6/6 PASS** (`49/49` testes totais)
 - **Próxima fase prevista:** Merge do PR #6 → `/speckit-implement` da Spec `004-integracoes-notificacoes` (PR #7).
+
+---
+
+## 2026-12-01 — Spec `004-integracoes-notificacoes` — Fase `/speckit-implement` (TDD Completo)
+
+- **Branch (PR #7):** `feat/004-integracoes-notificacoes` (stacked a partir da Spec `003` `4a67e93`)
+- **Escopo implementado (`13/13` tarefas marcadas `[X]` em `tasks.md`):**
+  - Módulos `src/modules/integracoes/` e `src/modules/notificacoes/` com tipos estritos alinhados diretamente aos DTOs Java reais de `integration-service` (`IntegracaoCalibracaoResponse`, `LogIntegracaoResponse`, `SincronizacaoResumoResponse`) e `notification-service` (`NotificacaoResponse`, `CanalNotificacaoRequest`, `CanalNotificacaoResponse` com `destinoSanitizado`, `possuiSegredo` e `segredoMascarado: "***"`).
+  - **US1 (Integrações Terceirizadas):** `IntegracoesPage` com abas `Status de Integrações` e `Logs de Auditoria`, filtros por filial/agendamento/status/operação/sucesso e botão `Sincronizar Certificados Agora` exibindo resumo quantitativo e alerta com atalho direto para logs filtrados por `sucesso = false` quando `erros > 0`.
+  - **US2 & US3 (Central de Notificações & Canais Externos):** `NotificacoesPage` com abas `Histórico de Notificações` (reenvio exclusivo de `ADMINISTRADOR` em status `FALHA`) e `Canais Externos` (`CanalFormModal` com validação condicional Zod `WEBHOOK` URL vs `EMAIL_EXTRA` e-mail, mascaramento obrigatório de segredos e inativação lógica com `ConfirmDialog`; modo somente leitura para `INSTRUMENTADOR`).
+  - Promoção dos dois últimos módulos (`/integracoes` e `/notificacoes`) em `AppShell.tsx` e `App.tsx` (100% dos módulos do domínio agora ativos, removendo a seção "Em breve").
+  - Handlers MSW v2 (`src/test/msw/integracoesNotificacoesHandlers.ts`) e 3 novas suítes de testes (`canaisSchemas`, `integracoesMonitoramento`, `notificacoesCanais`).
+- **Defeito de contrato prevenido antes de codar via SDD:**
+  - Auditoria direta em `NotificacaoResponse.java` e `CanalNotificacaoResponse.java` identificou os nomes exatos `ultimoErro`, `destinoSanitizado`, `possuiSegredo` e paginação `{ data, meta }`, eliminando qualquer divergência em runtime contra o backend real.
+- **Quality Gates verificados:**
+  - `npm run typecheck`: PASS (`0` erros)
+  - `npm run lint`: PASS (`0` erros / `0` warnings)
+  - `npm test`: **48/48 PASS** (`19/19` suítes com MSW v2)
+  - `npm run build`: PASS (`vite build`)
+  - `npm run tcc:test`: **6/6 PASS** (**54/54** testes totais)
+- **Próxima fase prevista:** Merge dos PRs #6 e #7 → `/speckit-implement` da Spec `005-hardening-observabilidade-e2e` (PR #8).
