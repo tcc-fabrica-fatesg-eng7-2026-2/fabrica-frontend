@@ -2,8 +2,10 @@
 /**
  * TCC Token & SDD Metrics Tracker (zero dependencies)
  *
- * Mantem a base estruturada `docs/tcc/metrics.json` e gera automaticamente
- * o relatorio Markdown `docs/tcc/04-metricas-consumo-e-qualidade.md` e exportacao CSV.
+ * Mantem a base estruturada `docs/tcc/metrics.json`, sincroniza tokens reais
+ * a partir de logs `transcript.jsonl` do Antigravity CLI (com checkpoint incremental
+ * para evitar dupla contagem) e gera automaticamente `docs/tcc/04-metricas-consumo-e-qualidade.md`
+ * e `docs/tcc/metrics.csv`.
  */
 
 import fs from 'node:fs';
@@ -37,10 +39,11 @@ export function estimateTokensFromText(text) {
 
 export function createEmptyStore() {
   return {
-    schemaVersion: '1.0.0',
+    schemaVersion: '1.1.0',
     project: 'fabrica-frontend',
     methodology: 'Spec-Driven Development (GitHub Spec Kit)',
     updatedAt: new Date().toISOString(),
+    transcriptCheckpoints: {},
     entries: [],
   };
 }
@@ -54,11 +57,16 @@ export function loadStore(metricsPath) {
   if (!Array.isArray(parsed.entries)) {
     throw new Error(`Arquivo de metricas invalido: "entries" deve ser um array em ${metricsPath}`);
   }
+  if (!parsed.transcriptCheckpoints || typeof parsed.transcriptCheckpoints !== 'object') {
+    parsed.transcriptCheckpoints = {};
+  }
+  parsed.schemaVersion = parsed.schemaVersion || '1.1.0';
   return parsed;
 }
 
 export function saveStore(metricsPath, store) {
   fs.mkdirSync(path.dirname(metricsPath), { recursive: true });
+  store.schemaVersion = '1.1.0';
   store.updatedAt = new Date().toISOString();
   fs.writeFileSync(metricsPath, `${JSON.stringify(store, null, 2)}\n`, 'utf8');
 }
@@ -69,6 +77,70 @@ function toNonNegativeInt(value, fieldName) {
     throw new Error(`Campo "${fieldName}" deve ser um inteiro >= 0 (recebido: ${value})`);
   }
   return num;
+}
+
+export function parseTranscriptUsage(transcriptContent, options = {}) {
+  const afterStep =
+    options.afterStep !== undefined && options.afterStep !== null ? Number(options.afterStep) : -1;
+  const upToStep =
+    options.upToStep !== undefined && options.upToStep !== null
+      ? Number(options.upToStep)
+      : Number.POSITIVE_INFINITY;
+
+  const lines = String(transcriptContent || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  let inputTokens = 0;
+  let cachedTokens = 0;
+  let outputTokens = 0;
+  let reasoningTokens = 0;
+  let modelTurns = 0;
+  let userPrompts = 0;
+  let maxStepIndex = afterStep;
+
+  for (const line of lines) {
+    let record;
+    try {
+      record = JSON.parse(line);
+    } catch {
+      continue;
+    }
+
+    const step = Number(record.step_index);
+    if (!Number.isFinite(step) || step <= afterStep || step > upToStep) {
+      continue;
+    }
+
+    if (step > maxStepIndex) {
+      maxStepIndex = step;
+    }
+
+    if (record.type === 'USER_INPUT' && record.source === 'USER_EXPLICIT') {
+      userPrompts += 1;
+    }
+
+    if (record.type === 'PLANNER_RESPONSE') {
+      modelTurns += 1;
+      inputTokens += Number(record.input_tokens || 0);
+      cachedTokens += Number(record.cache_read_tokens || 0);
+      outputTokens += Number(record.output_tokens || 0);
+      reasoningTokens += Number(record.reasoning_tokens || 0);
+    }
+  }
+
+  return {
+    afterStep,
+    maxStepIndex,
+    modelTurns,
+    userPrompts: Math.max(userPrompts, modelTurns > 0 ? 1 : 0),
+    inputTokens,
+    cachedTokens,
+    outputTokens,
+    reasoningTokens,
+    totalTokens: inputTokens + outputTokens + reasoningTokens,
+  };
 }
 
 export function buildEntry(input) {
@@ -283,25 +355,21 @@ ${entryRows}
 
 ## 5. Metodologia de Contabilização (Rigor Acadêmico)
 
-- **\`reported\`**: valores copiados diretamente dos indicadores de uso de tokens reportados pela interface/CLI do agente ou provedor LLM na sessão.
-- **\`estimated\`**: estimativa conservadora (~4 caracteres/token) calculada sobre prompts e artefatos quando o contador nativo não estiver disponível no momento do registro (podendo ser conciliada depois com o valor reportado).
+- **\`reported\`**: valores extraídos diretamente dos logs reais do agente (\`transcript.jsonl\` via \`sync-transcript\`) ou dos indicadores de uso de tokens reportados pela interface/CLI.
+- **\`estimated\`**: estimativa conservadora (~4 caracteres/token) usada apenas quando o log real não estiver disponível (reconciliável posteriormente via \`sync-transcript --reconcile\`).
 - **Fórmula do Total Computado**: \`inputTokens + outputTokens + reasoningTokens\` (\`cachedTokens\` é mantido separado para transparência de reaproveitamento de contexto).
 
-### Como registrar um novo marco de fase SDD
+### Sincronizar tokens reais automaticamente do \`transcript.jsonl\`
 
 \`\`\`bash
-node scripts/tcc-token-tracker.mjs record \\
+node scripts/tcc-token-tracker.mjs sync-transcript \\
+  --transcript "<caminho>/transcript.jsonl" \\
   --spec 001-fundacao-auth-iam \\
   --phase specify \\
   --model "Gemini (Antigravity CLI)" \\
-  --estimation-mode reported \\
-  --prompts 2 \\
-  --input-tokens 14500 \\
-  --output-tokens 3800 \\
-  --cached-tokens 6000 \\
-  --artifacts 2 \\
-  --tests-total 0 \\
-  --tests-passed 0 \\
+  --artifacts 3 \\
+  --tests-total 7 \\
+  --tests-passed 7 \\
   --notes "Especificacao funcional e checklist da Spec 001"
 \`\`\`
 
@@ -393,6 +461,7 @@ function printHelp() {
 
 Uso:
   node scripts/tcc-token-tracker.mjs record --spec <id> --phase <fase> [opcoes]
+  node scripts/tcc-token-tracker.mjs sync-transcript --transcript <jsonl> --spec <id> --phase <fase> [opcoes]
   node scripts/tcc-token-tracker.mjs render [--root <dir>]
   node scripts/tcc-token-tracker.mjs summary [--root <dir>]
   node scripts/tcc-token-tracker.mjs export-csv [--root <dir>]
@@ -400,22 +469,25 @@ Uso:
 
 Fases aceitas: ${VALID_PHASES.join(', ')}
 
-Opcoes do comando "record":
-  --spec <string>               Obrigatorio. Ex.: 000-base-sdd, 001-fundacao-auth-iam
-  --phase <string>              Obrigatorio. Fase SDD executada
-  --model <string>              Modelo/agente utilizado (padrao: "Antigravity CLI")
-  --estimation-mode <string>    "reported" ou "estimated" (padrao: "estimated")
-  --prompts <int>               Quantidade de prompts no marco (padrao: 1)
-  --input-tokens <int>          Tokens de entrada (padrao: 0)
-  --output-tokens <int>         Tokens de saida (padrao: 0)
-  --cached-tokens <int>         Tokens em cache (padrao: 0)
-  --reasoning-tokens <int>      Tokens de raciocinio (padrao: 0)
-  --artifacts <int>             Quantidade de artefatos criados/alterados (padrao: 0)
-  --tests-total <int>           Total de testes automatizados (padrao: 0)
-  --tests-passed <int>          Testes passando (padrao: 0)
-  --notes <string>              Observacoes da fase
-  --root <dir>                  Diretorio raiz do repositorio (padrao: raiz atual)
+Opcoes de "sync-transcript":
+  --transcript <path>           Obrigatorio. Caminho do arquivo transcript.jsonl
+  --checkpoint-key <string>     Chave de checkpoint incremental (padrao: nome da pasta da conversa)
+  --after-step <int>            Sobrescreve o checkpoint inicial (padrao: ultimo step sincronizado)
+  --up-to-step <int>            Limita a leitura ate este step_index (util para reconciliacao retroativa)
+  --reconcile                   Atualiza o ultimo registro existente do mesmo spec+phase em vez de duplicar
+  --spec, --phase, --model, --artifacts, --tests-total, --tests-passed, --notes, --root
 `);
+}
+
+function deriveCheckpointKey(transcriptPath, explicitKey) {
+  if (explicitKey) return String(explicitKey).trim();
+  // Usa o identificador anonimo da pasta da conversa (sem gravar caminhos pessoais no repo)
+  const parts = path.resolve(transcriptPath).split(path.sep);
+  const brainIdx = parts.lastIndexOf('brain');
+  if (brainIdx >= 0 && parts[brainIdx + 1]) {
+    return parts[brainIdx + 1];
+  }
+  return path.basename(transcriptPath);
 }
 
 function runCli() {
@@ -437,6 +509,75 @@ function runCli() {
     const content = fs.readFileSync(path.resolve(options.file), 'utf8');
     const estimated = estimateTokensFromText(content);
     console.log(JSON.stringify({ file: options.file, characters: content.length, estimatedTokens: estimated }, null, 2));
+    return;
+  }
+
+  if (command === 'sync-transcript') {
+    if (!options.transcript) {
+      throw new Error('Parametro obrigatorio ausente: --transcript');
+    }
+    const transcriptFile = path.resolve(options.transcript);
+    if (!fs.existsSync(transcriptFile)) {
+      throw new Error(`Transcript nao encontrado: ${transcriptFile}`);
+    }
+
+    const store = loadStore(metricsPath);
+    const checkpointKey = deriveCheckpointKey(transcriptFile, options['checkpoint-key']);
+    const savedCheckpoint = store.transcriptCheckpoints[checkpointKey];
+    const afterStep =
+      options['after-step'] !== undefined
+        ? Number(options['after-step'])
+        : savedCheckpoint !== undefined
+          ? Number(savedCheckpoint)
+          : -1;
+    const upToStep = options['up-to-step'] !== undefined ? Number(options['up-to-step']) : undefined;
+
+    const usage = parseTranscriptUsage(fs.readFileSync(transcriptFile, 'utf8'), {
+      afterStep,
+      upToStep,
+    });
+
+    const entry = buildEntry({
+      spec: options.spec,
+      phase: options.phase,
+      model: options.model || 'Gemini (Antigravity CLI)',
+      estimationMode: 'reported',
+      prompts: options.prompts !== undefined ? options.prompts : usage.userPrompts,
+      inputTokens: usage.inputTokens,
+      outputTokens: usage.outputTokens,
+      cachedTokens: usage.cachedTokens,
+      reasoningTokens: usage.reasoningTokens,
+      artifacts: options.artifacts,
+      testsTotal: options['tests-total'],
+      testsPassed: options['tests-passed'],
+      notes:
+        options.notes ||
+        `Sincronizado de transcript (${usage.modelTurns} turnos de modelo, steps ${afterStep + 1}..${usage.maxStepIndex})`,
+    });
+
+    if (options.reconcile) {
+      const idx = store.entries.findIndex(
+        (existing) => existing.spec === entry.spec && existing.phase === entry.phase
+      );
+      if (idx >= 0) {
+        entry.id = store.entries[idx].id;
+        store.entries[idx] = entry;
+      } else {
+        store.entries.push(entry);
+      }
+    } else {
+      store.entries.push(entry);
+    }
+
+    if (usage.maxStepIndex > (savedCheckpoint ?? -1)) {
+      store.transcriptCheckpoints[checkpointKey] = usage.maxStepIndex;
+    }
+
+    saveStore(metricsPath, store);
+    fs.writeFileSync(reportPath, renderMarkdownReport(store), 'utf8');
+    console.log(
+      `[tcc-token-tracker] Sincronizado ${entry.spec}/${entry.phase} (steps ${afterStep + 1}..${usage.maxStepIndex}): ${entry.inputTokens} in + ${entry.outputTokens} out = ${entry.totalTokens} tokens (cache: ${entry.cachedTokens}).`
+    );
     return;
   }
 

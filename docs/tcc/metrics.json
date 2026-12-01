@@ -1,27 +1,49 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "project": "fabrica-frontend",
   "methodology": "Spec-Driven Development (GitHub Spec Kit)",
-  "updatedAt": "2026-12-01T17:25:05.792Z",
+  "updatedAt": "2026-12-01T17:37:30.654Z",
   "entries": [
     {
       "id": "LOG-1796145905792",
-      "timestamp": "2026-12-01T17:25:05.792Z",
+      "timestamp": "2026-12-01T17:37:30.603Z",
       "date": "2026-12-01",
       "spec": "000-base-sdd",
       "phase": "constitution",
       "model": "Gemini (Antigravity CLI)",
-      "estimationMode": "estimated",
-      "prompts": 2,
-      "inputTokens": 16500,
-      "outputTokens": 6800,
-      "cachedTokens": 0,
-      "reasoningTokens": 2200,
-      "totalTokens": 25500,
+      "estimationMode": "reported",
+      "prompts": 1,
+      "inputTokens": 189006,
+      "outputTokens": 31869,
+      "cachedTokens": 1180166,
+      "reasoningTokens": 0,
+      "totalTokens": 220875,
       "artifacts": 9,
       "testsTotal": 4,
       "testsPassed": 4,
-      "notes": "Instalacao oficial Spec Kit 1.4.7.dev0 (agy), Constitution v1.0.0, docs/tcc e CLI tcc-token-tracker"
+      "notes": "PR #1 reconciliado com tokens reais (Spec Kit 1.4.7.dev0, Constitution v1.0.0, docs/tcc)"
+    },
+    {
+      "id": "LOG-1796146650653",
+      "timestamp": "2026-12-01T17:37:30.653Z",
+      "date": "2026-12-01",
+      "spec": "001-fundacao-auth-iam",
+      "phase": "specify",
+      "model": "Gemini (Antigravity CLI)",
+      "estimationMode": "reported",
+      "prompts": 2,
+      "inputTokens": 153412,
+      "outputTokens": 25424,
+      "cachedTokens": 1523205,
+      "reasoningTokens": 0,
+      "totalTokens": 178836,
+      "artifacts": 6,
+      "testsTotal": 6,
+      "testsPassed": 6,
+      "notes": "Spec 001 (spec.md + checklist) + upgrade sync-transcript no token tracker"
     }
-  ]
+  ],
+  "transcriptCheckpoints": {
+    "0c16bed1-1e51-4052-8408-a0db64345cbb": 114
+  }
 }

@@ -14,28 +14,24 @@ Este diretório centraliza a rastreabilidade acadêmica exigida pelo **Princípi
 
 ## Contabilização de Tokens e Métricas (`scripts/tcc-token-tracker.mjs`)
 
-Ao final de cada fase do Spec Kit, registre os números da sessão (preferencialmente com `--estimation-mode reported` usando os totais exibidos pelo agente/chat, ou `estimated` quando não disponíveis):
+Ao final de cada fase do Spec Kit, sincronize os tokens reais diretamente do log `transcript.jsonl` do Antigravity CLI (com checkpoint incremental para nunca duplicar tokens entre fases):
 
 ```bash
-node scripts/tcc-token-tracker.mjs record \
+node scripts/tcc-token-tracker.mjs sync-transcript \
+  --transcript "<caminho>/transcript.jsonl" \
   --spec 001-fundacao-auth-iam \
   --phase specify \
   --model "Gemini (Antigravity CLI)" \
-  --estimation-mode reported \
-  --prompts 2 \
-  --input-tokens 12000 \
-  --output-tokens 3500 \
-  --cached-tokens 4000 \
-  --artifacts 2 \
-  --tests-total 0 \
-  --tests-passed 0 \
+  --artifacts 5 \
+  --tests-total 6 \
+  --tests-passed 6 \
   --notes "Especificacao funcional e checklist de requisitos"
 
 # Exportar CSV para planilhas/graficos do TCC
 node scripts/tcc-token-tracker.mjs export-csv
 ```
 
-Para validar o utilitário de contabilização:
+Para registros manuais sem transcript, também continua disponível o subcomando `record`. Para validar o utilitário de contabilização:
 
 ```bash
 node --test scripts/tcc-token-tracker.test.mjs

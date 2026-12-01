@@ -9,6 +9,7 @@ import {
   buildEntry,
   createEmptyStore,
   estimateTokensFromText,
+  parseTranscriptUsage,
   renderCsv,
   renderMarkdownReport,
 } from './tcc-token-tracker.mjs';
@@ -44,6 +45,41 @@ test('buildEntry valida fase, numeros nao negativos e total computado', () => {
     () => buildEntry({ spec: '001', phase: 'plan', testsTotal: 5, testsPassed: 6 }),
     /nao pode ser maior/
   );
+});
+
+test('parseTranscriptUsage soma tokens reais respeitando faixa afterStep..upToStep', () => {
+  const sample = [
+    JSON.stringify({ step_index: 0, source: 'USER_EXPLICIT', type: 'USER_INPUT' }),
+    JSON.stringify({
+      step_index: 1,
+      type: 'PLANNER_RESPONSE',
+      input_tokens: 1000,
+      cache_read_tokens: 500,
+      output_tokens: 200,
+    }),
+    JSON.stringify({ step_index: 2, source: 'USER_EXPLICIT', type: 'USER_INPUT' }),
+    JSON.stringify({
+      step_index: 3,
+      type: 'PLANNER_RESPONSE',
+      input_tokens: 400,
+      cache_read_tokens: 1200,
+      output_tokens: 150,
+    }),
+  ].join('\n');
+
+  const phase1 = parseTranscriptUsage(sample, { afterStep: -1, upToStep: 1 });
+  assert.equal(phase1.inputTokens, 1000);
+  assert.equal(phase1.cachedTokens, 500);
+  assert.equal(phase1.outputTokens, 200);
+  assert.equal(phase1.totalTokens, 1200);
+  assert.equal(phase1.maxStepIndex, 1);
+
+  const phase2 = parseTranscriptUsage(sample, { afterStep: 1 });
+  assert.equal(phase2.inputTokens, 400);
+  assert.equal(phase2.cachedTokens, 1200);
+  assert.equal(phase2.outputTokens, 150);
+  assert.equal(phase2.totalTokens, 550);
+  assert.equal(phase2.maxStepIndex, 3);
 });
 
 test('aggregateMetrics e renderMarkdownReport consolidam por spec e fase', () => {
@@ -85,6 +121,100 @@ test('aggregateMetrics e renderMarkdownReport consolidam por spec e fase', () =>
   const csv = renderCsv(store);
   assert.match(csv, /^id,timestamp,date,spec,phase,/);
   assert.match(csv, /001-fundacao-auth-iam,specify/);
+});
+
+test('CLI sync-transcript reconcilia registro anterior e aplica checkpoint incremental sem duplicar', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tcc-tracker-sync-'));
+  const scriptPath = path.resolve('scripts/tcc-token-tracker.mjs');
+  const transcriptPath = path.join(tmpDir, 'transcript.jsonl');
+
+  try {
+    fs.writeFileSync(
+      transcriptPath,
+      [
+        JSON.stringify({ step_index: 0, source: 'USER_EXPLICIT', type: 'USER_INPUT' }),
+        JSON.stringify({
+          step_index: 1,
+          type: 'PLANNER_RESPONSE',
+          input_tokens: 5000,
+          cache_read_tokens: 1000,
+          output_tokens: 500,
+        }),
+        JSON.stringify({ step_index: 2, source: 'USER_EXPLICIT', type: 'USER_INPUT' }),
+        JSON.stringify({
+          step_index: 3,
+          type: 'PLANNER_RESPONSE',
+          input_tokens: 2000,
+          cache_read_tokens: 4000,
+          output_tokens: 300,
+        }),
+      ].join('\n')
+    );
+
+    // Registro inicial estimado
+    execFileSync(process.execPath, [
+      scriptPath,
+      'record',
+      '--root',
+      tmpDir,
+      '--spec',
+      '000-base-sdd',
+      '--phase',
+      'constitution',
+      '--estimation-mode',
+      'estimated',
+      '--input-tokens',
+      '999',
+      '--output-tokens',
+      '111',
+    ]);
+
+    // Reconcilia fase 0 ate step 1
+    execFileSync(process.execPath, [
+      scriptPath,
+      'sync-transcript',
+      '--root',
+      tmpDir,
+      '--transcript',
+      transcriptPath,
+      '--checkpoint-key',
+      'conv-test',
+      '--after-step',
+      '-1',
+      '--up-to-step',
+      '1',
+      '--reconcile',
+      '--spec',
+      '000-base-sdd',
+      '--phase',
+      'constitution',
+    ]);
+
+    // Sincroniza fase 1 incrementalmente (deve pegar apenas steps 2..3)
+    execFileSync(process.execPath, [
+      scriptPath,
+      'sync-transcript',
+      '--root',
+      tmpDir,
+      '--transcript',
+      transcriptPath,
+      '--checkpoint-key',
+      'conv-test',
+      '--spec',
+      '001-fundacao-auth-iam',
+      '--phase',
+      'specify',
+    ]);
+
+    const saved = JSON.parse(fs.readFileSync(path.join(tmpDir, 'docs', 'tcc', 'metrics.json'), 'utf8'));
+    assert.equal(saved.entries.length, 2);
+    assert.equal(saved.entries[0].estimationMode, 'reported');
+    assert.equal(saved.entries[0].totalTokens, 5500);
+    assert.equal(saved.entries[1].totalTokens, 2300);
+    assert.equal(saved.transcriptCheckpoints['conv-test'], 3);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 test('CLI record + export-csv grava metrics.json, markdown e csv em diretorio isolado', () => {
