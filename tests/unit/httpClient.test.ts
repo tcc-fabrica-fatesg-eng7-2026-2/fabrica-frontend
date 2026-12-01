@@ -198,4 +198,40 @@ describe('httpClient', () => {
     expect(seenAuth).toBe('Bearer access-admin');
     expect(seenContentType).not.toContain('application/json');
   });
+
+  it('baixa PDF autenticado via requestBlob extraindo filename de Content-Disposition sem token na URL', async () => {
+    let seenAuth: string | null = null;
+    let seenUrl = '';
+
+    server.use(
+      http.get('http://localhost:8080/api/v1/integracoes/ag-1/certificado/pdf', ({ request }) => {
+        seenAuth = request.headers.get('Authorization');
+        seenUrl = request.url;
+        return new HttpResponse(new Uint8Array([0x25, 0x50, 0x44, 0x46]), {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/pdf',
+            'Content-Disposition': 'attachment; filename="certificado-2026-09994.pdf"',
+            'X-Correlation-Id': 'corr-pdf-1',
+          },
+        });
+      })
+    );
+
+    sessionStorageService.setTokens({
+      accessToken: 'access-admin',
+      refreshToken: 'refresh-admin',
+      tokenType: 'Bearer',
+      expiresInSeconds: 3600,
+    });
+
+    const client = createHttpClient();
+    const res = await client.requestBlob('/api/v1/integracoes/ag-1/certificado/pdf');
+
+    expect(seenAuth).toBe('Bearer access-admin');
+    expect(seenUrl).not.toContain('access-admin');
+    expect(res.filename).toBe('certificado-2026-09994.pdf');
+    expect(res.correlationId).toBe('corr-pdf-1');
+    expect(res.blob.size).toBe(4);
+  });
 });

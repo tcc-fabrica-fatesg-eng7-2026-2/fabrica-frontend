@@ -1,5 +1,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AgendamentosPage } from './modules/agendamentos/pages/AgendamentosPage';
+import { CertificadosPage } from './modules/agendamentos/pages/CertificadosPage';
+import { PainelVencimentosPage } from './modules/agendamentos/pages/PainelVencimentosPage';
 import { CadastrosLayoutPage } from './modules/cadastros/pages/CadastrosLayoutPage';
 import { DepartamentosPage } from './modules/cadastros/pages/DepartamentosPage';
 import { FiliaisPage } from './modules/cadastros/pages/FiliaisPage';
@@ -38,6 +41,9 @@ export function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route path="/" element={<OverviewPage />} />
+          <Route path="/painel" element={<PainelVencimentosPage />} />
+          <Route path="/agendamentos" element={<AgendamentosPage />} />
+          <Route path="/certificados" element={<CertificadosPage />} />
           <Route path="/perfil" element={<ProfilePage />} />
           <Route path="/acesso-negado" element={<ForbiddenPage />} />
           <Route path="/cadastros" element={<CadastrosLayoutPage />}>

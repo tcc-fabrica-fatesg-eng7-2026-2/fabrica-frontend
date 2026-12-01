@@ -1,4 +1,4 @@
-import { ArrowRight, ShieldCheck, UserCircle2, Users } from 'lucide-react';
+import { ArrowRight, CalendarClock, Gauge, ShieldCheck, UserCircle2, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '../../../shared/components/ui/Badge';
 import { formatFilialLabel, formatRoleLabel } from '../../../shared/utils/formatters';
@@ -59,6 +59,43 @@ export function OverviewPage() {
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
+        <Link
+          to="/painel"
+          className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:border-blue-400 hover:shadow-md"
+        >
+          <div className="flex items-start gap-4">
+            <div className="rounded-lg bg-amber-50 p-3 text-amber-700">
+              <Gauge className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">Painel de Vencimentos</h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Acompanhe instrumentos vencidos ou a vencer, ajuste cronogramas e dispare o
+                monitoramento.
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-5 w-5 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-blue-700" />
+        </Link>
+
+        <Link
+          to="/agendamentos"
+          className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:border-blue-400 hover:shadow-md"
+        >
+          <div className="flex items-start gap-4">
+            <div className="rounded-lg bg-emerald-50 p-3 text-emerald-700">
+              <CalendarClock className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="text-base font-semibold text-slate-900">Agendamentos</h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Crie, aprove, reenvie ou acompanhe agendamentos de calibração com terceirizadas.
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-5 w-5 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-blue-700" />
+        </Link>
+
         <Link
           to="/instrumentadores"
           className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:border-blue-400 hover:shadow-md"
