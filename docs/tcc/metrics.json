@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "project": "fabrica-frontend",
   "methodology": "Spec-Driven Development (GitHub Spec Kit)",
-  "updatedAt": "2026-12-01T17:53:14.978Z",
+  "updatedAt": "2026-12-01T18:20:15.740Z",
   "entries": [
     {
       "id": "LOG-1796145905792",
@@ -79,9 +79,28 @@
       "testsTotal": 6,
       "testsPassed": 6,
       "notes": "tasks.md TDD (35 tarefas) validado por speckit-analyze (20/20 FRs, 0 CRITICAL/HIGH)"
+    },
+    {
+      "id": "LOG-1796149215739",
+      "timestamp": "2026-12-01T18:20:15.739Z",
+      "date": "2026-12-01",
+      "spec": "001-fundacao-auth-iam",
+      "phase": "implement",
+      "model": "Gemini (Antigravity CLI)",
+      "estimationMode": "reported",
+      "prompts": 1,
+      "inputTokens": 404830,
+      "outputTokens": 64646,
+      "cachedTokens": 8360206,
+      "reasoningTokens": 0,
+      "totalTokens": 469476,
+      "artifacts": 52,
+      "testsTotal": 32,
+      "testsPassed": 32,
+      "notes": "Implementacao TDD completa da Spec 001 (35/35 tasks, 26 Vitest/RTL/MSW + 6 tracker CLI, typecheck/lint/build OK)"
     }
   ],
   "transcriptCheckpoints": {
-    "0c16bed1-1e51-4052-8408-a0db64345cbb": 176
+    "0c16bed1-1e51-4052-8408-a0db64345cbb": 317
   }
 }

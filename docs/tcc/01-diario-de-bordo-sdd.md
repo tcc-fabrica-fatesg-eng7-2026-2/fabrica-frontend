@@ -70,3 +70,26 @@ Registro cronológico e auditável de cada fase executada com o **GitHub Spec Ki
   - Cobertura de campos restritos (`data-model.md`): **100%** com citações explícitas `Entity.field` e 0 contradições.
   - Alinhamento com `Constitution v1.0.0`: **7/7 PASS**, **0 issues `CRITICAL` / `HIGH` / `MEDIUM`**.
 - **Próxima fase prevista:** Commit de `plan` + `tasks` na branch `feat/001-fundacao-auth-iam` → `/speckit-implement` (TDD completo + PR #3).
+
+---
+
+## 2026-12-01 — Spec `001-fundacao-auth-iam` — Fase `/speckit-implement` (TDD Completo)
+
+- **Branch (PR #3):** `feat/001-fundacao-auth-iam`
+- **Escopo implementado (`35/35` tarefas marcadas `[X]` em `tasks.md`):**
+  - **Setup & Fundação (`T001`–`T011`):** React 19 + TypeScript `strict: true` + Vite 6 + Tailwind CSS v4 + ESLint + Vitest/RTL/MSW v2; cliente HTTP central (`src/shared/http/httpClient.ts`) com `VITE_API_BASE_URL` (`http://localhost:8080`), `X-Correlation-Id`, fila *single-flight* de `POST /api/v1/auth/refresh` e normalização RFC 7807 (`ApiProblemError`); `sessionStorage` encapsulado e 10 primitivos UI acessíveis + `ToastProvider`.
+  - **US1 (`T012`–`T017`):** `LoginPage` com `HealthBadge` (`GET /api/v1/health` + retry), `AuthContext` (`BOOTSTRAPPING`/`UNAUTHENTICATED`/`AUTHENTICATED`), `ProtectedRoute`, `PublicOnlyRoute` e `NotFoundPage`.
+  - **US2 (`T018`–`T022`):** `AppShell` responsivo com identificação permanente de perfil/filial (`Acesso Global` para `filialId = '-1'`), módulos futuros sinalizados como "Em breve", `OverviewPage`, `ProfilePage` (leitura sem senha), `RoleGuard` e `ForbiddenPage`.
+  - **US3 (`T023`–`T029`):** `InstrumentadoresPage` com paginação, busca e filtros RBAC/multi-filial, `InstrumentadorDetailModal`, `InstrumentadorFormModal` (Zod + bind RFC 7807 `422`/`409`, login readonly na edição, senha opcional, filial travada para admin local) e `ConfirmDialog` de inativação lógica com auto-inativação desabilitada.
+  - **US4 (`T030`–`T032`):** Estados explícitos de carregamento, estado vazio com ação de recuperação, exibição de `X-Correlation-Id` em falhas e garantia testada de zero vazamento de credenciais em `console.*`/URLs.
+- **Defeitos reais prevenidos pelo TDD antes mesmo de abrir o navegador:**
+  1. Incompatibilidade de `AbortSignal` cross-realm entre `jsdom` e `fetch` nativo do Node 24 (`undici`) corrigida com `toSafeAbortSignal` em `httpClient.ts`.
+  2. Duplicação do botão `Fechar menu` entre sidebar desktop e drawer mobile em `AppShell.tsx` corrigida via parâmetro `showCloseButton`.
+- **Quality Gates verificados:**
+  - `npm run typecheck`: PASS (`0` erros)
+  - `npm run lint`: PASS (`0` erros / `0` warnings)
+  - `npm test`: **26/26 PASS** (7 suítes unitárias + integração com MSW v2 em `2.70s`)
+  - `npm run build`: PASS (`vite build` em `2.02s`)
+  - `npm run tcc:test`: **6/6 PASS** (`32/32` testes totais)
+- **Status do ADR:** `ADR-002` atualizado para **Aceito**.
+- **Próxima fase prevista:** Merge do PR #3 na `main` → início da Spec `002-cadastros-equipamentos-importacao` (`/speckit-specify`).

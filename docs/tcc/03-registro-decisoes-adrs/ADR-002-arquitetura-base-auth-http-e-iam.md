@@ -1,6 +1,6 @@
 # ADR-002 — Arquitetura Base do Cliente HTTP, Sessão JWT e Módulo IAM (`Spec 001`)
 
-- **Status:** Proposto (em validação na fase `/speckit-plan` da Spec `001-fundacao-auth-iam`)
+- **Status:** Aceito (validado na implementação TDD da Spec `001-fundacao-auth-iam`)
 - **Data:** 2026-12-01
 - **Contexto:** Planejamento técnico da Spec `001-fundacao-auth-iam` (`fabrica-frontend`).
 

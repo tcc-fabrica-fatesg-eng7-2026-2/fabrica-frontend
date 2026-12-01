@@ -25,10 +25,10 @@ description: "Lista de tarefas TDD para implementação da Spec 001-fundacao-aut
 
 **Purpose**: Inicialização do projeto React 19 + TypeScript `strict: true` + Vite + Tailwind CSS v4 + ESLint + suíte de testes Vitest/RTL/MSW v2.
 
-- [ ] T001 Inicializar projeto frontend (React 19, TypeScript `strict: true`, Vite 6+, Tailwind CSS v4 `@tailwindcss/vite`, React Router v7, TanStack Query v5, React Hook Form, Zod, `@hookform/resolvers`, `lucide-react`, Vitest, `jsdom`, React Testing Library, `@testing-library/user-event`, MSW v2) em `package.json`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `vite.config.ts`, `index.html`, `.env.example` e `src/index.css`
-- [ ] T002 [P] Configurar ESLint flat config (`eslint.config.js`) e scripts de quality gate (`dev`, `build`, `typecheck`, `lint`, `test`) em `package.json`
-- [ ] T003 [P] Criar infraestrutura de testes offline com `jest-dom`, ciclo de vida MSW v2 e handlers aderentes a `contracts/iam-frontend-contracts.yaml` em `src/test/setup.ts`, `src/test/renderWithProviders.tsx`, `src/test/msw/server.ts` e `src/test/msw/handlers.ts`
-- [ ] T004 [P] Criar configuração de ambiente (`VITE_API_BASE_URL`, padrão `http://localhost:8080`) em `src/shared/config/env.ts` e utilitários de formatação `pt-BR` / rótulo `Acesso Global` (`GLOBAL_FILIAL_ID` conforme `data-model.md` §1.1) em `src/shared/utils/formatters.ts`
+- [X] T001 Inicializar projeto frontend (React 19, TypeScript `strict: true`, Vite 6+, Tailwind CSS v4 `@tailwindcss/vite`, React Router v7, TanStack Query v5, React Hook Form, Zod, `@hookform/resolvers`, `lucide-react`, Vitest, `jsdom`, React Testing Library, `@testing-library/user-event`, MSW v2) em `package.json`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `vite.config.ts`, `index.html`, `.env.example` e `src/index.css`
+- [X] T002 [P] Configurar ESLint flat config (`eslint.config.js`) e scripts de quality gate (`dev`, `build`, `typecheck`, `lint`, `test`) em `package.json`
+- [X] T003 [P] Criar infraestrutura de testes offline com `jest-dom`, ciclo de vida MSW v2 e handlers aderentes a `contracts/iam-frontend-contracts.yaml` em `src/test/setup.ts`, `src/test/renderWithProviders.tsx`, `src/test/msw/server.ts` e `src/test/msw/handlers.ts`
+- [X] T004 [P] Criar configuração de ambiente (`VITE_API_BASE_URL`, padrão `http://localhost:8080`) em `src/shared/config/env.ts` e utilitários de formatação `pt-BR` / rótulo `Acesso Global` (`GLOBAL_FILIAL_ID` conforme `data-model.md` §1.1) em `src/shared/utils/formatters.ts`
 
 ---
 
@@ -38,13 +38,13 @@ description: "Lista de tarefas TDD para implementação da Spec 001-fundacao-aut
 
 **⚠️ CRITICAL**: Nenhuma User Story pode iniciar antes da conclusão desta fase.
 
-- [ ] T005 [P] Escrever testes unitários (RED) do cliente HTTP (`Authorization: Bearer`, `X-Correlation-Id`, fila single-flight concorrente de `POST /api/v1/auth/refresh`, sem loop de retry e normalização RFC 7807) em `tests/unit/httpClient.test.ts` e de persistência/limpeza segura de sessão em `tests/unit/sessionStorage.test.ts`
-- [ ] T006 [P] Criar tipos TypeScript estritos em `src/modules/iam/types/iam.types.ts` citando as definições canônicas de `data-model.md`: `Role`, `GLOBAL_FILIAL_ID`, `HealthStatus.status`, `HealthStatus.service`, `HealthStatus.timestamp`, `AuthTokens.accessToken`, `AuthTokens.refreshToken`, `AuthTokens.tokenType`, `AuthTokens.expiresInSeconds`, `Instrumentador.id`, `Instrumentador.nome`, `Instrumentador.matricula`, `Instrumentador.email`, `Instrumentador.telefone`, `Instrumentador.login`, `Instrumentador.role`, `Instrumentador.filialId`, `Instrumentador.ativo`, `Instrumentador.createdAt`, `Instrumentador.updatedAt`, `PageMeta.page`, `PageMeta.size`, `PageMeta.totalElements`, `PageMeta.totalPages` e `InstrumentadorPageResponse`
-- [ ] T007 [P] Implementar tipos RFC 7807 e classe `ApiProblemError` em `src/shared/http/problemDetail.ts` citando `data-model.md` (`ProblemDetail.type`, `ProblemDetail.title`, `ProblemDetail.status`, `ProblemDetail.detail`, `ProblemDetail.instance`, `ProblemDetail.errors`, `ProblemDetail.correlationId`)
-- [ ] T008 [P] Implementar persistência encapsulada de credenciais em `sessionStorage` (com fallback seguro em memória e zero log de credenciais) em `src/modules/iam/storage/sessionStorage.ts`
-- [ ] T009 Implementar cliente HTTP central em `src/shared/http/httpClient.ts` (base URL via `env.ts`, `X-Correlation-Id`, `Authorization: Bearer`, fila single-flight de `POST /api/v1/auth/refresh`, callback `onSessionExpired` e normalização `ApiProblemError`) — depende de T004, T007, T008 e torna T005 GREEN
-- [ ] T010 [P] Implementar primitivos UI acessíveis em `src/shared/components/ui/Button.tsx`, `Input.tsx`, `Select.tsx`, `Badge.tsx`, `Alert.tsx`, `Spinner.tsx`, `EmptyState.tsx`, `Modal.tsx`, `ConfirmDialog.tsx`, `Pagination.tsx` e feedback transiente em `src/shared/components/ToastProvider.tsx`
-- [ ] T011 Implementar clientes REST de `contracts/iam-frontend-contracts.yaml` em `src/modules/iam/api/authApi.ts` (`/api/v1/health`, `/api/v1/auth/login`, `/api/v1/auth/refresh`, `/api/v1/auth/me`) e `src/modules/iam/api/instrumentadoresApi.ts` (`/api/v1/instrumentadores`, `/api/v1/instrumentadores/{id}`) — depende de T006, T009
+- [X] T005 [P] Escrever testes unitários (RED) do cliente HTTP (`Authorization: Bearer`, `X-Correlation-Id`, fila single-flight concorrente de `POST /api/v1/auth/refresh`, sem loop de retry e normalização RFC 7807) em `tests/unit/httpClient.test.ts` e de persistência/limpeza segura de sessão em `tests/unit/sessionStorage.test.ts`
+- [X] T006 [P] Criar tipos TypeScript estritos em `src/modules/iam/types/iam.types.ts` citando as definições canônicas de `data-model.md`: `Role`, `GLOBAL_FILIAL_ID`, `HealthStatus.status`, `HealthStatus.service`, `HealthStatus.timestamp`, `AuthTokens.accessToken`, `AuthTokens.refreshToken`, `AuthTokens.tokenType`, `AuthTokens.expiresInSeconds`, `Instrumentador.id`, `Instrumentador.nome`, `Instrumentador.matricula`, `Instrumentador.email`, `Instrumentador.telefone`, `Instrumentador.login`, `Instrumentador.role`, `Instrumentador.filialId`, `Instrumentador.ativo`, `Instrumentador.createdAt`, `Instrumentador.updatedAt`, `PageMeta.page`, `PageMeta.size`, `PageMeta.totalElements`, `PageMeta.totalPages` e `InstrumentadorPageResponse`
+- [X] T007 [P] Implementar tipos RFC 7807 e classe `ApiProblemError` em `src/shared/http/problemDetail.ts` citando `data-model.md` (`ProblemDetail.type`, `ProblemDetail.title`, `ProblemDetail.status`, `ProblemDetail.detail`, `ProblemDetail.instance`, `ProblemDetail.errors`, `ProblemDetail.correlationId`)
+- [X] T008 [P] Implementar persistência encapsulada de credenciais em `sessionStorage` (com fallback seguro em memória e zero log de credenciais) em `src/modules/iam/storage/sessionStorage.ts`
+- [X] T009 Implementar cliente HTTP central em `src/shared/http/httpClient.ts` (base URL via `env.ts`, `X-Correlation-Id`, `Authorization: Bearer`, fila single-flight de `POST /api/v1/auth/refresh`, callback `onSessionExpired` e normalização `ApiProblemError`) — depende de T004, T007, T008 e torna T005 GREEN
+- [X] T010 [P] Implementar primitivos UI acessíveis em `src/shared/components/ui/Button.tsx`, `Input.tsx`, `Select.tsx`, `Badge.tsx`, `Alert.tsx`, `Spinner.tsx`, `EmptyState.tsx`, `Modal.tsx`, `ConfirmDialog.tsx`, `Pagination.tsx` e feedback transiente em `src/shared/components/ToastProvider.tsx`
+- [X] T011 Implementar clientes REST de `contracts/iam-frontend-contracts.yaml` em `src/modules/iam/api/authApi.ts` (`/api/v1/health`, `/api/v1/auth/login`, `/api/v1/auth/refresh`, `/api/v1/auth/me`) e `src/modules/iam/api/instrumentadoresApi.ts` (`/api/v1/instrumentadores`, `/api/v1/instrumentadores/{id}`) — depende de T006, T009
 
 **Checkpoint**: Fundação técnica pronta e testada; User Stories podem iniciar.
 
@@ -58,15 +58,15 @@ description: "Lista de tarefas TDD para implementação da Spec 001-fundacao-aut
 
 ### Tests for User Story 1 (TDD — Write FIRST) ⚠️
 
-- [ ] T012 [P] [US1] Escrever testes de integração (RED) cobrindo cenários 1–7 da US1 e edge cases (`/login` autenticado, indisponibilidade de saúde, falha de refresh concorrente) em `tests/integration/authFlow.test.tsx`
+- [X] T012 [P] [US1] Escrever testes de integração (RED) cobrindo cenários 1–7 da US1 e edge cases (`/login` autenticado, indisponibilidade de saúde, falha de refresh concorrente) em `tests/integration/authFlow.test.tsx`
 
 ### Implementation for User Story 1
 
-- [ ] T013 [P] [US1] Criar schema Zod `loginSchema` em `src/modules/iam/schemas/authSchemas.ts` (citando `data-model.md` §2 `loginSchema`: `login` e `senha`) e hook `useHealth` (`GET /api/v1/health`) em `src/modules/iam/hooks/useHealth.ts`
-- [ ] T014 [US1] Implementar `AuthContext` e `AuthProvider` em `src/modules/iam/context/AuthContext.tsx` seguindo a máquina de estados `AuthState` de `data-model.md` §3 (`BOOTSTRAPPING`, `UNAUTHENTICATED`, `AUTHENTICATED`, `REFRESHING`, bootstrap via `GET /api/v1/auth/me`, limpeza de `sessionStorage` + `queryClient.clear()` no logout/expiração) — depende de T008, T011
-- [ ] T015 [P] [US1] Implementar guards de rota `ProtectedRoute` (preserva rota de destino em `state.from`) em `src/modules/iam/guards/ProtectedRoute.tsx` e `PublicOnlyRoute` (redireciona usuário autenticado em `/login` para `/`) em `src/modules/iam/guards/PublicOnlyRoute.tsx`
-- [ ] T016 [US1] Implementar `HealthBadge` (com botão verificar novamente em falha) em `src/modules/iam/components/HealthBadge.tsx` e `LoginPage` (toggle exibir/ocultar senha, validação `loginSchema`, alerta de erro/sessão expirada) em `src/modules/iam/pages/LoginPage.tsx` — depende de T010, T013, T014
-- [ ] T017 [US1] Implementar `NotFoundPage` em `src/modules/iam/pages/NotFoundPage.tsx` e conectar provedores e rotas base em `src/App.tsx` e `src/main.tsx` — torna T012 GREEN
+- [X] T013 [P] [US1] Criar schema Zod `loginSchema` em `src/modules/iam/schemas/authSchemas.ts` (citando `data-model.md` §2 `loginSchema`: `login` e `senha`) e hook `useHealth` (`GET /api/v1/health`) em `src/modules/iam/hooks/useHealth.ts`
+- [X] T014 [US1] Implementar `AuthContext` e `AuthProvider` em `src/modules/iam/context/AuthContext.tsx` seguindo a máquina de estados `AuthState` de `data-model.md` §3 (`BOOTSTRAPPING`, `UNAUTHENTICATED`, `AUTHENTICATED`, `REFRESHING`, bootstrap via `GET /api/v1/auth/me`, limpeza de `sessionStorage` + `queryClient.clear()` no logout/expiração) — depende de T008, T011
+- [X] T015 [P] [US1] Implementar guards de rota `ProtectedRoute` (preserva rota de destino em `state.from`) em `src/modules/iam/guards/ProtectedRoute.tsx` e `PublicOnlyRoute` (redireciona usuário autenticado em `/login` para `/`) em `src/modules/iam/guards/PublicOnlyRoute.tsx`
+- [X] T016 [US1] Implementar `HealthBadge` (com botão verificar novamente em falha) em `src/modules/iam/components/HealthBadge.tsx` e `LoginPage` (toggle exibir/ocultar senha, validação `loginSchema`, alerta de erro/sessão expirada) em `src/modules/iam/pages/LoginPage.tsx` — depende de T010, T013, T014
+- [X] T017 [US1] Implementar `NotFoundPage` em `src/modules/iam/pages/NotFoundPage.tsx` e conectar provedores e rotas base em `src/App.tsx` e `src/main.tsx` — torna T012 GREEN
 
 **Checkpoint**: User Story 1 (MVP de acesso e sessão segura) 100% funcional e testada de forma independente.
 
@@ -80,14 +80,14 @@ description: "Lista de tarefas TDD para implementação da Spec 001-fundacao-aut
 
 ### Tests for User Story 2 (TDD — Write FIRST) ⚠️
 
-- [ ] T018 [P] [US2] Escrever testes de integração (RED) cobrindo cenários 1–5 da US2 (identidade/perfil/filial global e local no shell, módulos ativos vs "Em breve", tela `/perfil` sem senha, bloqueio RBAC de rotas administrativas para `INSTRUMENTADOR` e menu responsivo) em `tests/integration/navigationRbac.test.tsx`
+- [X] T018 [P] [US2] Escrever testes de integração (RED) cobrindo cenários 1–5 da US2 (identidade/perfil/filial global e local no shell, módulos ativos vs "Em breve", tela `/perfil` sem senha, bloqueio RBAC de rotas administrativas para `INSTRUMENTADOR` e menu responsivo) em `tests/integration/navigationRbac.test.tsx`
 
 ### Implementation for User Story 2
 
-- [ ] T019 [P] [US2] Implementar `RoleGuard` em `src/modules/iam/guards/RoleGuard.tsx` e `ForbiddenPage` em `src/modules/iam/pages/ForbiddenPage.tsx` conforme `contracts/iam-frontend-contracts.yaml` (`x-spa-routes`)
-- [ ] T020 [US2] Implementar `AppShell` responsivo (sidebar desktop + drawer recolhível tablet/mobile, topbar com nome, badge de perfil, filial / `Acesso Global`, botão Sair e itens de navegação ativos + sinalização "Em breve" para Specs 002–004) em `src/shared/layout/AppShell.tsx` — depende de T004, T010, T014
-- [ ] T021 [P] [US2] Implementar `OverviewPage` (boas-vindas operacionais, resumo de sessão/filial, status de disponibilidade e atalhos rápidos) em `src/modules/iam/pages/OverviewPage.tsx` e `ProfilePage` (leitura completa dos atributos públicos de `Instrumentador` em `data-model.md` §1.4 sem exibir senha) em `src/modules/iam/pages/ProfilePage.tsx`
-- [ ] T022 [US2] Integrar `AppShell`, `RoleGuard`, `OverviewPage`, `ProfilePage` e `ForbiddenPage` no roteamento de `src/App.tsx` — torna T018 GREEN
+- [X] T019 [P] [US2] Implementar `RoleGuard` em `src/modules/iam/guards/RoleGuard.tsx` e `ForbiddenPage` em `src/modules/iam/pages/ForbiddenPage.tsx` conforme `contracts/iam-frontend-contracts.yaml` (`x-spa-routes`)
+- [X] T020 [US2] Implementar `AppShell` responsivo (sidebar desktop + drawer recolhível tablet/mobile, topbar com nome, badge de perfil, filial / `Acesso Global`, botão Sair e itens de navegação ativos + sinalização "Em breve" para Specs 002–004) em `src/shared/layout/AppShell.tsx` — depende de T004, T010, T014
+- [X] T021 [P] [US2] Implementar `OverviewPage` (boas-vindas operacionais, resumo de sessão/filial, status de disponibilidade e atalhos rápidos) em `src/modules/iam/pages/OverviewPage.tsx` e `ProfilePage` (leitura completa dos atributos públicos de `Instrumentador` em `data-model.md` §1.4 sem exibir senha) em `src/modules/iam/pages/ProfilePage.tsx`
+- [X] T022 [US2] Integrar `AppShell`, `RoleGuard`, `OverviewPage`, `ProfilePage` e `ForbiddenPage` no roteamento de `src/App.tsx` — torna T018 GREEN
 
 **Checkpoint**: User Stories 1 e 2 funcionais e verificadas independentemente.
 
@@ -101,16 +101,16 @@ description: "Lista de tarefas TDD para implementação da Spec 001-fundacao-aut
 
 ### Tests for User Story 3 (TDD — Write FIRST) ⚠️
 
-- [ ] T023 [P] [US3] Escrever testes unitários (RED) das regras Zod em `tests/unit/instrumentadorSchemas.test.ts` e testes de integração (RED) cobrindo cenários 1–10 da US3 (listagem paginada, filtros combinados, escopo admin global/local/instrumentador, criar, editar com login readonly e senha opcional, erros `422`/`409`, detalhes e inativação lógica com proteção de auto-inativação e último admin) em `tests/integration/instrumentadoresCrud.test.tsx`
+- [X] T023 [P] [US3] Escrever testes unitários (RED) das regras Zod em `tests/unit/instrumentadorSchemas.test.ts` e testes de integração (RED) cobrindo cenários 1–10 da US3 (listagem paginada, filtros combinados, escopo admin global/local/instrumentador, criar, editar com login readonly e senha opcional, erros `422`/`409`, detalhes e inativação lógica com proteção de auto-inativação e último admin) em `tests/integration/instrumentadoresCrud.test.tsx`
 
 ### Implementation for User Story 3
 
-- [ ] T024 [P] [US3] Implementar schemas Zod `createInstrumentadorSchema` e `updateInstrumentadorSchema` em `src/modules/iam/schemas/instrumentadorSchemas.ts` citando explicitamente cada campo restrito de `data-model.md` §1.4 e §2 (`Instrumentador.nome`, `Instrumentador.matricula`, `Instrumentador.email`, `Instrumentador.telefone`, `Instrumentador.login`, `Instrumentador.role`, `Instrumentador.filialId`, `Instrumentador.ativo`, `createInstrumentadorSchema.senha` e `updateInstrumentadorSchema.senha`)
-- [ ] T025 [P] [US3] Implementar hooks TanStack Query (`useInstrumentadoresList`, `useInstrumentadorDetail`, `useCreateInstrumentador`, `useUpdateInstrumentador`, `useDeactivateInstrumentador`) com invalidação de cache em `src/modules/iam/hooks/useInstrumentadores.ts` — depende de T011
-- [ ] T026 [P] [US3] Implementar `InstrumentadorFiltersBar` em `src/modules/iam/components/InstrumentadorFiltersBar.tsx` aplicando a matriz RBAC/multi-filial de `data-model.md` §4 e reset de `InstrumentadorFilters.page = 0` ao alterar `q`, `filialId`, `role`, `ativo` ou `size` (conforme `data-model.md` §2)
-- [ ] T027 [P] [US3] Implementar `InstrumentadorFormModal` em `src/modules/iam/components/InstrumentadorFormModal.tsx` (criação e edição parcial com `login` readonly na edição, `senha` opcional omitida quando vazia, `filialId` travado para admin local e bind automático de `ProblemDetail.errors` nos campos) e `InstrumentadorDetailModal` em `src/modules/iam/components/InstrumentadorDetailModal.tsx` — depende de T010, T024
-- [ ] T028 [US3] Implementar `InstrumentadoresPage` em `src/modules/iam/pages/InstrumentadoresPage.tsx` integrando `InstrumentadorFiltersBar`, tabela paginada, modais de detalhe/formulário, `ConfirmDialog` de inativação lógica (botão desabilitado na linha do usuário autenticado) e notificações toast — depende de T025, T026, T027
-- [ ] T029 [US3] Conectar rotas `/instrumentadores`, `/instrumentadores/novo` e `/instrumentadores/:id/editar` com `RoleGuard` (`ADMINISTRADOR`) em `src/App.tsx` — torna T023 GREEN
+- [X] T024 [P] [US3] Implementar schemas Zod `createInstrumentadorSchema` e `updateInstrumentadorSchema` em `src/modules/iam/schemas/instrumentadorSchemas.ts` citando explicitamente cada campo restrito de `data-model.md` §1.4 e §2 (`Instrumentador.nome`, `Instrumentador.matricula`, `Instrumentador.email`, `Instrumentador.telefone`, `Instrumentador.login`, `Instrumentador.role`, `Instrumentador.filialId`, `Instrumentador.ativo`, `createInstrumentadorSchema.senha` e `updateInstrumentadorSchema.senha`)
+- [X] T025 [P] [US3] Implementar hooks TanStack Query (`useInstrumentadoresList`, `useInstrumentadorDetail`, `useCreateInstrumentador`, `useUpdateInstrumentador`, `useDeactivateInstrumentador`) com invalidação de cache em `src/modules/iam/hooks/useInstrumentadores.ts` — depende de T011
+- [X] T026 [P] [US3] Implementar `InstrumentadorFiltersBar` em `src/modules/iam/components/InstrumentadorFiltersBar.tsx` aplicando a matriz RBAC/multi-filial de `data-model.md` §4 e reset de `InstrumentadorFilters.page = 0` ao alterar `q`, `filialId`, `role`, `ativo` ou `size` (conforme `data-model.md` §2)
+- [X] T027 [P] [US3] Implementar `InstrumentadorFormModal` em `src/modules/iam/components/InstrumentadorFormModal.tsx` (criação e edição parcial com `login` readonly na edição, `senha` opcional omitida quando vazia, `filialId` travado para admin local e bind automático de `ProblemDetail.errors` nos campos) e `InstrumentadorDetailModal` em `src/modules/iam/components/InstrumentadorDetailModal.tsx` — depende de T010, T024
+- [X] T028 [US3] Implementar `InstrumentadoresPage` em `src/modules/iam/pages/InstrumentadoresPage.tsx` integrando `InstrumentadorFiltersBar`, tabela paginada, modais de detalhe/formulário, `ConfirmDialog` de inativação lógica (botão desabilitado na linha do usuário autenticado) e notificações toast — depende de T025, T026, T027
+- [X] T029 [US3] Conectar rotas `/instrumentadores`, `/instrumentadores/novo` e `/instrumentadores/:id/editar` com `RoleGuard` (`ADMINISTRADOR`) em `src/App.tsx` — torna T023 GREEN
 
 **Checkpoint**: User Stories 1, 2 e 3 completas e testadas.
 
@@ -124,12 +124,12 @@ description: "Lista de tarefas TDD para implementação da Spec 001-fundacao-aut
 
 ### Tests for User Story 4 (TDD — Write FIRST) ⚠️
 
-- [ ] T030 [P] [US4] Escrever testes de integração (RED) cobrindo cenários 1–3 da US4, edge cases de detalhe 404/403 e verificação de zero vazamento de senhas/tokens em console/URL (FR-020 / SC-006) em `tests/integration/operationalStates.test.tsx`
+- [X] T030 [P] [US4] Escrever testes de integração (RED) cobrindo cenários 1–3 da US4, edge cases de detalhe 404/403 e verificação de zero vazamento de senhas/tokens em console/URL (FR-020 / SC-006) em `tests/integration/operationalStates.test.tsx`
 
 ### Implementation for User Story 4
 
-- [ ] T031 [US4] Refinar tratamento de estados de carregamento, estado vazio acionável, exibição padronizada de `ProblemDetail.correlationId` em `src/shared/components/ui/Alert.tsx`, `src/shared/components/ui/EmptyState.tsx`, `src/modules/iam/pages/InstrumentadoresPage.tsx` e `src/modules/iam/pages/ProfilePage.tsx` com ação de nova tentativa sem perda de formulário — torna T030 GREEN
-- [ ] T032 [P] [US4] Revisar e blindar `src/shared/http/httpClient.ts` e `src/modules/iam/context/AuthContext.tsx` garantindo sanitização de erros e ausência absoluta de senhas ou tokens em mensagens, URLs e `console.*` (FR-020 / SC-006)
+- [X] T031 [US4] Refinar tratamento de estados de carregamento, estado vazio acionável, exibição padronizada de `ProblemDetail.correlationId` em `src/shared/components/ui/Alert.tsx`, `src/shared/components/ui/EmptyState.tsx`, `src/modules/iam/pages/InstrumentadoresPage.tsx` e `src/modules/iam/pages/ProfilePage.tsx` com ação de nova tentativa sem perda de formulário — torna T030 GREEN
+- [X] T032 [P] [US4] Revisar e blindar `src/shared/http/httpClient.ts` e `src/modules/iam/context/AuthContext.tsx` garantindo sanitização de erros e ausência absoluta de senhas ou tokens em mensagens, URLs e `console.*` (FR-020 / SC-006)
 
 **Checkpoint**: Todas as 4 User Stories e edge cases da Spec 001 atendidos e testados.
 
@@ -139,9 +139,9 @@ description: "Lista de tarefas TDD para implementação da Spec 001-fundacao-aut
 
 **Purpose**: Validação final de todos os Quality Gates da Constitution, conformidade com `quickstart.md` e registro empírico no TCC.
 
-- [ ] T033 Executar integralmente os Quality Gates (`npm run typecheck`, `npm run lint`, `npm test`, `npm run build` e `node --test scripts/tcc-token-tracker.test.mjs`) corrigindo quaisquer alertas ou regressões
-- [ ] T034 Revisar conformidade com `specs/001-fundacao-auth-iam/quickstart.md` e atualizar status de `docs/tcc/03-registro-decisoes-adrs/ADR-002-arquitetura-base-auth-http-e-iam.md` para `Aceito`
-- [ ] T035 Atualizar documentação empírica da implementação da Spec `001` em `docs/tcc/01-diario-de-bordo-sdd.md`, `docs/tcc/05-comparativo-antes-vs-sdd.md` e sincronizar tokens reais via `node scripts/tcc-token-tracker.mjs sync-transcript` + `export-csv`
+- [X] T033 Executar integralmente os Quality Gates (`npm run typecheck`, `npm run lint`, `npm test`, `npm run build` e `node --test scripts/tcc-token-tracker.test.mjs`) corrigindo quaisquer alertas ou regressões
+- [X] T034 Revisar conformidade com `specs/001-fundacao-auth-iam/quickstart.md` e atualizar status de `docs/tcc/03-registro-decisoes-adrs/ADR-002-arquitetura-base-auth-http-e-iam.md` para `Aceito`
+- [X] T035 Atualizar documentação empírica da implementação da Spec `001` em `docs/tcc/01-diario-de-bordo-sdd.md`, `docs/tcc/05-comparativo-antes-vs-sdd.md` e sincronizar tokens reais via `node scripts/tcc-token-tracker.mjs sync-transcript` + `export-csv`
 
 ---
 
