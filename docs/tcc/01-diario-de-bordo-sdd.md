@@ -93,3 +93,19 @@ Registro cronológico e auditável de cada fase executada com o **GitHub Spec Ki
   - `npm run tcc:test`: **6/6 PASS** (`32/32` testes totais)
 - **Status do ADR:** `ADR-002` atualizado para **Aceito**.
 - **Próxima fase prevista:** Merge do PR #3 na `main` → início da Spec `002-cadastros-equipamentos-importacao` (`/speckit-specify`).
+
+---
+
+## 2026-12-01 — Roadmap Completo SDD (`Specs 002–005`) + Containerização Docker Non-Root
+
+- **Branch (PR #4):** `docs/specs-002-005-and-docker` (criada a partir da `main` `d90a1ef` após merge do PR #3)
+- **Artefatos produzidos:**
+  - `specs/002-cadastros-equipamentos-importacao/` (`spec.md`, `checklists/requirements.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/cadastros-frontend-contracts.yaml`, `quickstart.md`, `tasks.md` — 21 tarefas TDD);
+  - `specs/003-painel-agendamentos-certificados/` (`spec.md`, `checklists/requirements.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/scheduling-frontend-contracts.yaml`, `quickstart.md`, `tasks.md` — 19 tarefas TDD);
+  - `specs/004-integracoes-notificacoes/` (`spec.md`, `checklists/requirements.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/integracoes-notificacoes-contracts.yaml`, `quickstart.md`, `tasks.md` — 13 tarefas TDD);
+  - `specs/005-hardening-observabilidade-e2e/` (`spec.md`, `checklists/requirements.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/hardening-frontend-contracts.yaml`, `quickstart.md`, `tasks.md` — 7 tarefas TDD);
+  - Infraestrutura Docker de produção: `Dockerfile` (multi-stage non-root), `.dockerignore`, `infra/nginx.conf` (SPA fallback + `/healthz` + headers de segurança) e `docker-compose.yml` (`localhost:3000` → `api-gateway:8080`);
+  - `docs/tcc/03-registro-decisoes-adrs/ADR-003-roadmap-completo-specs-002-005-e-docker.md`.
+- **Achado crítico detectado ANTES da codificação (evidência empírica SDD):**
+  - Ao cruzar todos os `@*Mapping` reais dos 5 microserviços com o `api-gateway/src/main/resources/application.yml`, identificamos que `PUT /api/v1/instrumentos/{instrumentoId}/cronograma` (pertencente ao `scheduling-service`) é sombreado pela rota `/api/v1/instrumentos/**` → `equipment-service` no gateway. O achado ficou formalmente documentado na Spec `003` e no `ADR-003` antes de qualquer código ser escrito.
+- **Próxima fase prevista:** Merge do PR #4 → início incremental de `/speckit-implement` da Spec `002-cadastros-equipamentos-importacao` (PR #5).

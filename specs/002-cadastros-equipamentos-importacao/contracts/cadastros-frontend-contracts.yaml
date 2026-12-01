@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: Fabrica Frontend — Contratos Spec 002 (Equipment Service via API Gateway)
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: API Gateway (VITE_API_BASE_URL)
+
+x-spa-routes:
+  protected:
+    - { path: /cadastros, redirect: /cadastros/instrumentos }
+    - { path: /cadastros/instrumentos, component: InstrumentosTab, roles: [ADMINISTRADOR, INSTRUMENTADOR] }
+    - { path: /cadastros/filiais, component: FiliaisTab, roles: [ADMINISTRADOR, INSTRUMENTADOR] }
+    - { path: /cadastros/departamentos, component: DepartamentosTab, roles: [ADMINISTRADOR, INSTRUMENTADOR] }
+    - { path: /cadastros/terceirizadas, component: TerceirizadasTab, roles: [ADMINISTRADOR, INSTRUMENTADOR] }
+    - { path: /cadastros/parametros, component: ParametrosTab, roles: [ADMINISTRADOR, INSTRUMENTADOR] }
+
+paths:
+  /api/v1/filiais:
+    get: { summary: Lista paginada de filiais (ativo, q, page, size) }
+    post: { summary: Cria filial (ADMINISTRADOR global) }
+  /api/v1/filiais/{id}:
+    get: { summary: Detalhes de filial }
+    patch: { summary: Atualiza filial (ADMINISTRADOR global) }
+    delete: { summary: Inativa logicamente filial sem dependências ativas }
+  /api/v1/departamentos:
+    get: { summary: Lista paginada de departamentos (filialId, ativo, q, page, size) }
+    post: { summary: Cria departamento (ADMINISTRADOR) }
+  /api/v1/departamentos/{id}:
+    get: { summary: Detalhes de departamento }
+    patch: { summary: Atualiza departamento (ADMINISTRADOR) }
+    delete: { summary: Inativa logicamente departamento sem instrumentos ativos }
+  /api/v1/terceirizadas:
+    get: { summary: Lista paginada de terceirizadas (ativo, q, page, size) }
+    post: { summary: Cria terceirizada (ADMINISTRADOR) }
+  /api/v1/terceirizadas/{id}:
+    get: { summary: Detalhes de terceirizada }
+    patch: { summary: Atualiza terceirizada (ADMINISTRADOR) }
+    delete: { summary: Inativa logicamente terceirizada sem instrumentos ativos }
+  /api/v1/instrumentos:
+    get: { summary: Lista paginada de instrumentos (filialId, departamentoId, terceirizadaPadraoId, classificacao, equipamentoCritico, frequencia, agendamentoAutomatico, ativo, q, page, size) }
+    post: { summary: Cria instrumento AN-NR-MAN-1001 (ADMINISTRADOR ou INSTRUMENTADOR da filial) }
+  /api/v1/instrumentos/{id}:
+    get: { summary: Detalhes do instrumento }
+    patch: { summary: Atualiza instrumento (ADMINISTRADOR ou INSTRUMENTADOR da filial) }
+    delete: { summary: Inativa logicamente instrumento (somente ADMINISTRADOR) }
+  /api/v1/instrumentos/importacao:
+    post:
+      summary: Importação em lote AN-NR-MAN-1001 (.xlsx/.csv via multipart/form-data, ?filialId opcional, somente ADMINISTRADOR)
+  /api/v1/parametros:
+    get: { summary: Lista parâmetros resolvidos (precedência filial -> global, ?filialId) }
+  /api/v1/parametros/{chave}:
+    put: { summary: Atualiza valor de parâmetro global (-1) ou por filial (somente ADMINISTRADOR) }

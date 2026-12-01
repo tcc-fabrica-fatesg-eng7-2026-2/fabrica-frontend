@@ -1,0 +1,37 @@
+openapi: 3.1.0
+info:
+  title: Fabrica Frontend — Contratos Operacionais Spec 005 (Container, Health & CI)
+  version: 1.0.0
+
+x-docker-contract:
+  baseImageBuild: node:22-alpine
+  baseImageRuntime: nginxinc/nginx-unprivileged:1.27-alpine
+  nonRootUser: nginx (uid 101)
+  internalPort: 8080
+  defaultHostPort: 3000
+  spaFallback: "try_files $uri $uri/ /index.html;"
+  securityHeaders:
+    - "X-Content-Type-Options: nosniff"
+    - "X-Frame-Options: SAMEORIGIN"
+    - "Referrer-Policy: strict-origin-when-cross-origin"
+
+x-ci-gates:
+  - npm ci
+  - npm run typecheck
+  - npm run lint
+  - npm test
+  - npm run build
+  - npm run tcc:test
+
+paths:
+  /healthz:
+    get:
+      summary: Healthcheck estático do container Nginx do frontend
+      responses:
+        "200":
+          description: Container saudável
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: ok
