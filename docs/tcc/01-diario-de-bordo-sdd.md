@@ -41,3 +41,55 @@ Registro cronológico e auditável de cada fase executada com o **GitHub Spec Ki
   3. Regra de edição parcial de instrumentador: `login` protegido como somente leitura e `senha` opcional (mantendo a atual quando em branco).
   4. Módulos futuros (`Filiais e Equipamentos`, `Painel e Agendamentos`, `Certificados`, `Integrações e Notificações`) sinalizados claramente como "Em breve" no shell de navegação para evitar rotas quebradas durante entregas incrementais.
 - **Próxima fase prevista:** Revisão humana de `spec.md` → `/speckit-plan` (`plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`).
+
+---
+
+## 2026-12-01 — Spec `001-fundacao-auth-iam` — Fase `/speckit-plan`
+
+- **Branch (PR #2):** `001-fundacao-auth-iam`
+- **Artefatos produzidos:**
+  - `specs/001-fundacao-auth-iam/plan.md` (*Constitution Check* 7/7 PASS pré e pós-design, 0 violações);
+  - `specs/001-fundacao-auth-iam/research.md` (decisões de cliente `fetch` + fila single-flight de refresh, `sessionStorage`, Tailwind v4, React Router + TanStack Query + RHF/Zod e Vitest + RTL + MSW v2);
+  - `specs/001-fundacao-auth-iam/data-model.md` (tipos TS estritos, validações Zod, máquina de estados `AuthState` e matriz de permissões RBAC/filial);
+  - `specs/001-fundacao-auth-iam/contracts/iam-frontend-contracts.yaml` (contratos HTTP `/api/v1` via `api-gateway:8080` + mapa de rotas SPA RBAC);
+  - `specs/001-fundacao-auth-iam/quickstart.md` (guia de execução local, quality gates offline e cenários ponta a ponta);
+  - `docs/tcc/03-registro-decisoes-adrs/ADR-002-arquitetura-base-auth-http-e-iam.md`.
+- **Verificações realizadas no backend de referência:**
+  - Confirmado diretamente em `api-gateway` (`HealthController.java` e `CorrelationIdFilter.java`) o endpoint público `GET /api/v1/health` (`{ status: "UP", service: "api-gateway", timestamp }`) e a propagação/exposição de `X-Correlation-Id`.
+- **Próxima fase prevista:** Revisão humana de `plan.md` → `/speckit-tasks` + `/speckit-analyze`.
+
+---
+
+## 2026-12-01 — Spec `001-fundacao-auth-iam` — Fases `/speckit-tasks` e `/speckit-analyze`
+
+- **Branch (PR #3):** `feat/001-fundacao-auth-iam` (a partir da `main` após merge do PR #2 `57f2a54`; artefatos de `plan` restaurados do commit `181f632` para consolidar o planejamento + tarefas antes da codificação)
+- **Artefatos produzidos:**
+  - `specs/001-fundacao-auth-iam/tasks.md` (**35 tarefas** em 7 fases com ordem estrita Red-Green-Refactor: Setup `T001`–`T004`, Foundational `T005`–`T011`, US1 `T012`–`T017`, US2 `T018`–`T022`, US3 `T023`–`T029`, US4 `T030`–`T032`, Polish & TCC Gates `T033`–`T035`).
+- **Resultado da auditoria `/speckit-analyze`:**
+  - Cobertura de requisitos: **20/20 (`100%`)** (`FR-001`–`FR-020` e `SC-003`–`SC-006`).
+  - Cobertura de campos restritos (`data-model.md`): **100%** com citações explícitas `Entity.field` e 0 contradições.
+  - Alinhamento com `Constitution v1.0.0`: **7/7 PASS**, **0 issues `CRITICAL` / `HIGH` / `MEDIUM`**.
+- **Próxima fase prevista:** Commit de `plan` + `tasks` na branch `feat/001-fundacao-auth-iam` → `/speckit-implement` (TDD completo + PR #3).
+
+---
+
+## 2026-12-01 — Spec `001-fundacao-auth-iam` — Fase `/speckit-implement` (TDD Completo)
+
+- **Branch (PR #3):** `feat/001-fundacao-auth-iam`
+- **Escopo implementado (`35/35` tarefas marcadas `[X]` em `tasks.md`):**
+  - **Setup & Fundação (`T001`–`T011`):** React 19 + TypeScript `strict: true` + Vite 6 + Tailwind CSS v4 + ESLint + Vitest/RTL/MSW v2; cliente HTTP central (`src/shared/http/httpClient.ts`) com `VITE_API_BASE_URL` (`http://localhost:8080`), `X-Correlation-Id`, fila *single-flight* de `POST /api/v1/auth/refresh` e normalização RFC 7807 (`ApiProblemError`); `sessionStorage` encapsulado e 10 primitivos UI acessíveis + `ToastProvider`.
+  - **US1 (`T012`–`T017`):** `LoginPage` com `HealthBadge` (`GET /api/v1/health` + retry), `AuthContext` (`BOOTSTRAPPING`/`UNAUTHENTICATED`/`AUTHENTICATED`), `ProtectedRoute`, `PublicOnlyRoute` e `NotFoundPage`.
+  - **US2 (`T018`–`T022`):** `AppShell` responsivo com identificação permanente de perfil/filial (`Acesso Global` para `filialId = '-1'`), módulos futuros sinalizados como "Em breve", `OverviewPage`, `ProfilePage` (leitura sem senha), `RoleGuard` e `ForbiddenPage`.
+  - **US3 (`T023`–`T029`):** `InstrumentadoresPage` com paginação, busca e filtros RBAC/multi-filial, `InstrumentadorDetailModal`, `InstrumentadorFormModal` (Zod + bind RFC 7807 `422`/`409`, login readonly na edição, senha opcional, filial travada para admin local) e `ConfirmDialog` de inativação lógica com auto-inativação desabilitada.
+  - **US4 (`T030`–`T032`):** Estados explícitos de carregamento, estado vazio com ação de recuperação, exibição de `X-Correlation-Id` em falhas e garantia testada de zero vazamento de credenciais em `console.*`/URLs.
+- **Defeitos reais prevenidos pelo TDD antes mesmo de abrir o navegador:**
+  1. Incompatibilidade de `AbortSignal` cross-realm entre `jsdom` e `fetch` nativo do Node 24 (`undici`) corrigida com `toSafeAbortSignal` em `httpClient.ts`.
+  2. Duplicação do botão `Fechar menu` entre sidebar desktop e drawer mobile em `AppShell.tsx` corrigida via parâmetro `showCloseButton`.
+- **Quality Gates verificados:**
+  - `npm run typecheck`: PASS (`0` erros)
+  - `npm run lint`: PASS (`0` erros / `0` warnings)
+  - `npm test`: **26/26 PASS** (7 suítes unitárias + integração com MSW v2 em `2.70s`)
+  - `npm run build`: PASS (`vite build` em `2.02s`)
+  - `npm run tcc:test`: **6/6 PASS** (`32/32` testes totais)
+- **Status do ADR:** `ADR-002` atualizado para **Aceito**.
+- **Próxima fase prevista:** Merge do PR #3 na `main` → início da Spec `002-cadastros-equipamentos-importacao` (`/speckit-specify`).

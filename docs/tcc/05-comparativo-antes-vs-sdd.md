@@ -20,8 +20,8 @@ Este documento registra a linha de base comparativa para o TCC, contrastando o d
 | Marco / Spec | PR | Artefatos SDD | Testes Automatizados (Pass/Total) | Retrabalhos de Requisito Detectados Pós-Código | Observações Empíricas |
 |---|---:|---:|---:|---:|---|
 | `000-base-sdd` (Governança + Constitution v1.0.0) | #1 | 6 docs TCC + Constitution + CLI | 4/4 (CLI tracker) | 0 | Alinhamento prévio de stack, escopo e token tracker antes de qualquer código de UI |
-| `001-fundacao-auth-iam` | #2 (previsto) | _A preencher_ | _A preencher_ | _A preencher_ | _Pendente `/speckit-specify`_ |
-| `002-cadastros-equipamentos-importacao` | #3 (previsto) | _A preencher_ | _A preencher_ | _A preencher_ | _Pendente_ |
-| `003-painel-agendamentos-certificados` | #4 (previsto) | _A preencher_ | _A preencher_ | _A preencher_ | _Pendente_ |
-| `004-integracoes-notificacoes` | #5 (previsto) | _A preencher_ | _A preencher_ | _A preencher_ | _Pendente_ |
-| `005-hardening-observabilidade-e2e` | #6 (previsto) | _A preencher_ | _A preencher_ | _A preencher_ | _Pendente_ |
+| `001-fundacao-auth-iam` | #2 + #3 | Spec, Checklist, Plan, Research, Data Model, Contracts, Quickstart, Tasks (35), ADR-002 | 32/32 (26 Vitest/RTL/MSW + 6 CLI) | 0 | TDD capturou 2 defeitos reais antes de testes manuais (`AbortSignal` cross-realm e botão duplicado no drawer); 100% aderente ao OpenAPI IAM/Gateway |
+| `002-cadastros-equipamentos-importacao` | #4 (previsto) | _A preencher_ | _A preencher_ | _A preencher_ | _Pendente `/speckit-specify`_ |
+| `003-painel-agendamentos-certificados` | #5 (previsto) | _A preencher_ | _A preencher_ | _A preencher_ | _Pendente_ |
+| `004-integracoes-notificacoes` | #6 (previsto) | _A preencher_ | _A preencher_ | _A preencher_ | _Pendente_ |
+| `005-hardening-observabilidade-e2e` | #7 (previsto) | _A preencher_ | _A preencher_ | _A preencher_ | _Pendente_ |
