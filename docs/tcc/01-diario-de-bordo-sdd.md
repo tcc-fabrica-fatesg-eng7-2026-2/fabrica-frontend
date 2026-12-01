@@ -41,3 +41,19 @@ Registro cronológico e auditável de cada fase executada com o **GitHub Spec Ki
   3. Regra de edição parcial de instrumentador: `login` protegido como somente leitura e `senha` opcional (mantendo a atual quando em branco).
   4. Módulos futuros (`Filiais e Equipamentos`, `Painel e Agendamentos`, `Certificados`, `Integrações e Notificações`) sinalizados claramente como "Em breve" no shell de navegação para evitar rotas quebradas durante entregas incrementais.
 - **Próxima fase prevista:** Revisão humana de `spec.md` → `/speckit-plan` (`plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`).
+
+---
+
+## 2026-12-01 — Spec `001-fundacao-auth-iam` — Fase `/speckit-plan`
+
+- **Branch (PR #2):** `001-fundacao-auth-iam`
+- **Artefatos produzidos:**
+  - `specs/001-fundacao-auth-iam/plan.md` (*Constitution Check* 7/7 PASS pré e pós-design, 0 violações);
+  - `specs/001-fundacao-auth-iam/research.md` (decisões de cliente `fetch` + fila single-flight de refresh, `sessionStorage`, Tailwind v4, React Router + TanStack Query + RHF/Zod e Vitest + RTL + MSW v2);
+  - `specs/001-fundacao-auth-iam/data-model.md` (tipos TS estritos, validações Zod, máquina de estados `AuthState` e matriz de permissões RBAC/filial);
+  - `specs/001-fundacao-auth-iam/contracts/iam-frontend-contracts.yaml` (contratos HTTP `/api/v1` via `api-gateway:8080` + mapa de rotas SPA RBAC);
+  - `specs/001-fundacao-auth-iam/quickstart.md` (guia de execução local, quality gates offline e cenários ponta a ponta);
+  - `docs/tcc/03-registro-decisoes-adrs/ADR-002-arquitetura-base-auth-http-e-iam.md`.
+- **Verificações realizadas no backend de referência:**
+  - Confirmado diretamente em `api-gateway` (`HealthController.java` e `CorrelationIdFilter.java`) o endpoint público `GET /api/v1/health` (`{ status: "UP", service: "api-gateway", timestamp }`) e a propagação/exposição de `X-Correlation-Id`.
+- **Próxima fase prevista:** Revisão humana de `plan.md` → `/speckit-tasks` + `/speckit-analyze`.

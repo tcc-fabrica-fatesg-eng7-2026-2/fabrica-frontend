@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "project": "fabrica-frontend",
   "methodology": "Spec-Driven Development (GitHub Spec Kit)",
-  "updatedAt": "2026-12-01T17:37:30.654Z",
+  "updatedAt": "2026-12-01T17:45:12.693Z",
   "entries": [
     {
       "id": "LOG-1796145905792",
@@ -41,9 +41,28 @@
       "testsTotal": 6,
       "testsPassed": 6,
       "notes": "Spec 001 (spec.md + checklist) + upgrade sync-transcript no token tracker"
+    },
+    {
+      "id": "LOG-1796147112693",
+      "timestamp": "2026-12-01T17:45:12.693Z",
+      "date": "2026-12-01",
+      "spec": "001-fundacao-auth-iam",
+      "phase": "plan",
+      "model": "Gemini (Antigravity CLI)",
+      "estimationMode": "reported",
+      "prompts": 2,
+      "inputTokens": 47172,
+      "outputTokens": 19940,
+      "cachedTokens": 1949773,
+      "reasoningTokens": 0,
+      "totalTokens": 67112,
+      "artifacts": 7,
+      "testsTotal": 6,
+      "testsPassed": 6,
+      "notes": "Plano tecnico, research, data-model, contratos OpenAPI/SPA, quickstart e ADR-002 da Spec 001"
     }
   ],
   "transcriptCheckpoints": {
-    "0c16bed1-1e51-4052-8408-a0db64345cbb": 114
+    "0c16bed1-1e51-4052-8408-a0db64345cbb": 150
   }
 }

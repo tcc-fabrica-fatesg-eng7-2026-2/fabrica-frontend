@@ -1,0 +1,577 @@
+openapi: 3.1.0
+info:
+  title: Fabrica Frontend — Contratos Consumidos na Spec 001 (API Gateway + IAM)
+  version: 1.0.0
+  description: >
+    Contrato formal das rotas HTTP consumidas exclusivamente via api-gateway (porta 8080)
+    e do mapa de rotas SPA/RBAC da Spec 001-fundacao-auth-iam.
+    Derivado 1:1 de Reference/fabrica-backend/specs/001-iam-instrumentadores/contracts/iam-openapi.yaml
+    e api-gateway HealthController / CorrelationIdFilter.
+
+servers:
+  - url: http://localhost:8080
+    description: API Gateway local (VITE_API_BASE_URL)
+
+x-frontend-headers:
+  request:
+    - name: Authorization
+      requiredOnProtectedRoutes: true
+      format: "Bearer <accessToken>"
+    - name: X-Correlation-Id
+      required: true
+      format: uuid
+      description: Gerado por requisicao pelo cliente HTTP central
+    - name: Content-Type
+      value: application/json
+  response:
+    - name: X-Correlation-Id
+      description: Exposto via CORS pelo api-gateway e anexado em ApiProblemError para suporte
+
+x-spa-routes:
+  public:
+    - path: /login
+      component: LoginPage
+      behaviorIfAuthenticated: redirect to /
+  protected:
+    - path: /
+      component: OverviewPage
+      allowedRoles: [ADMINISTRADOR, INSTRUMENTADOR]
+    - path: /perfil
+      component: ProfilePage
+      allowedRoles: [ADMINISTRADOR, INSTRUMENTADOR]
+    - path: /instrumentadores
+      component: InstrumentadoresPage
+      allowedRoles: [ADMINISTRADOR, INSTRUMENTADOR]
+    - path: /instrumentadores/novo
+      component: InstrumentadorCreateRoute
+      allowedRoles: [ADMINISTRADOR]
+      onForbidden: render ForbiddenPage
+    - path: /instrumentadores/:id/editar
+      component: InstrumentadorEditRoute
+      allowedRoles: [ADMINISTRADOR]
+      onForbidden: render ForbiddenPage
+    - path: /acesso-negado
+      component: ForbiddenPage
+      allowedRoles: [ADMINISTRADOR, INSTRUMENTADOR]
+  fallback:
+    - path: "*"
+      component: NotFoundPage
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Role:
+      type: string
+      enum: [ADMINISTRADOR, INSTRUMENTADOR]
+
+    HealthResponse:
+      type: object
+      required: [status, service, timestamp]
+      properties:
+        status:
+          type: string
+          enum: [UP]
+        service:
+          type: string
+          example: api-gateway
+        timestamp:
+          type: string
+          format: date-time
+
+    LoginRequest:
+      type: object
+      required: [login, senha]
+      properties:
+        login:
+          type: string
+          minLength: 3
+          maxLength: 80
+        senha:
+          type: string
+          minLength: 6
+          maxLength: 100
+
+    RefreshTokenRequest:
+      type: object
+      required: [refreshToken]
+      properties:
+        refreshToken:
+          type: string
+          minLength: 10
+
+    AuthResponse:
+      type: object
+      required: [accessToken, refreshToken, tokenType, expiresInSeconds]
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        tokenType:
+          type: string
+          enum: [Bearer]
+        expiresInSeconds:
+          type: integer
+
+    InstrumentadorResponse:
+      type: object
+      required: [id, nome, matricula, email, login, role, filialId, ativo, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        nome:
+          type: string
+        matricula:
+          type: string
+        email:
+          type: string
+          format: email
+        telefone:
+          type: [string, "null"]
+        login:
+          type: string
+        role:
+          $ref: "#/components/schemas/Role"
+        filialId:
+          type: string
+        ativo:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    CreateInstrumentadorRequest:
+      type: object
+      required: [nome, matricula, email, login, senha, role, filialId]
+      properties:
+        nome:
+          type: string
+          minLength: 2
+          maxLength: 150
+        matricula:
+          type: string
+          minLength: 2
+          maxLength: 40
+        email:
+          type: string
+          format: email
+          maxLength: 180
+        telefone:
+          type: [string, "null"]
+          maxLength: 30
+        login:
+          type: string
+          minLength: 3
+          maxLength: 80
+        senha:
+          type: string
+          minLength: 6
+          maxLength: 100
+        role:
+          $ref: "#/components/schemas/Role"
+        filialId:
+          type: string
+          minLength: 1
+          maxLength: 64
+
+    UpdateInstrumentadorRequest:
+      type: object
+      properties:
+        nome:
+          type: string
+          minLength: 2
+          maxLength: 150
+        matricula:
+          type: string
+          minLength: 2
+          maxLength: 40
+        email:
+          type: string
+          format: email
+          maxLength: 180
+        telefone:
+          type: [string, "null"]
+          maxLength: 30
+        senha:
+          type: string
+          minLength: 6
+          maxLength: 100
+        role:
+          $ref: "#/components/schemas/Role"
+        filialId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        ativo:
+          type: boolean
+
+    PageMeta:
+      type: object
+      required: [page, size, totalElements, totalPages]
+      properties:
+        page:
+          type: integer
+          minimum: 0
+        size:
+          type: integer
+          minimum: 1
+        totalElements:
+          type: integer
+        totalPages:
+          type: integer
+
+    InstrumentadorPageResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/InstrumentadorResponse"
+        meta:
+          $ref: "#/components/schemas/PageMeta"
+
+    FieldErrorItem:
+      type: object
+      required: [field, code, message]
+      properties:
+        field:
+          type: string
+        code:
+          type: string
+        message:
+          type: string
+
+    ProblemDetail:
+      type: object
+      required: [type, title, status, detail]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/FieldErrorItem"
+
+paths:
+  /api/v1/health:
+    get:
+      summary: Verifica disponibilidade pública do api-gateway
+      responses:
+        "200":
+          description: Plataforma operacional
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+
+  /api/v1/auth/login:
+    post:
+      summary: Autentica usuário ativo e retorna accessToken + refreshToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Sessão iniciada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Credenciais inválidas ou usuário inativo
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "422":
+          description: Erro de validação
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+
+  /api/v1/auth/refresh:
+    post:
+      summary: Renova sessão utilizando refreshToken válido
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshTokenRequest"
+      responses:
+        "200":
+          description: Novos tokens emitidos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Refresh inválido, expirado ou usuário inativo
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+
+  /api/v1/auth/me:
+    get:
+      summary: Retorna perfil completo do usuário autenticado
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Perfil autenticado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InstrumentadorResponse"
+        "401":
+          description: Sessão inválida ou expirada
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+
+  /api/v1/instrumentadores:
+    get:
+      summary: Lista paginada e filtrada de instrumentadores
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: filialId
+          in: query
+          schema:
+            type: string
+        - name: ativo
+          in: query
+          schema:
+            type: boolean
+        - name: role
+          in: query
+          schema:
+            $ref: "#/components/schemas/Role"
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: Página de instrumentadores
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InstrumentadorPageResponse"
+        "401":
+          description: Não autenticado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "403":
+          description: Fora da filial permitida
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+    post:
+      summary: Cadastra novo instrumentador (ADMINISTRADOR)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInstrumentadorRequest"
+      responses:
+        "201":
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InstrumentadorResponse"
+        "401":
+          description: Não autenticado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "403":
+          description: Sem permissão
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "409":
+          description: Login, e-mail ou matrícula duplicados
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "422":
+          description: Erro de validação
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+
+  /api/v1/instrumentadores/{id}:
+    get:
+      summary: Consulta detalhes de instrumentador por ID
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Detalhes do instrumentador
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InstrumentadorResponse"
+        "401":
+          description: Não autenticado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "403":
+          description: Acesso fora da filial permitida
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "404":
+          description: Não encontrado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+    patch:
+      summary: Atualiza parcialmente instrumentador (ADMINISTRADOR)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateInstrumentadorRequest"
+      responses:
+        "200":
+          description: Atualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InstrumentadorResponse"
+        "401":
+          description: Não autenticado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "403":
+          description: Sem permissão
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "404":
+          description: Não encontrado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "409":
+          description: Conflito de unicidade ou regra de negócio
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "422":
+          description: Erro de validação
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+    delete:
+      summary: Inativa logicamente um instrumentador (ADMINISTRADOR)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: Inativado com sucesso
+        "401":
+          description: Não autenticado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "403":
+          description: Sem permissão
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "404":
+          description: Não encontrado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+        "409":
+          description: Auto-inativação ou último administrador ativo
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
