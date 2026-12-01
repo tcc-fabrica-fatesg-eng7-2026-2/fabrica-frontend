@@ -1,5 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { CadastrosLayoutPage } from './modules/cadastros/pages/CadastrosLayoutPage';
+import { DepartamentosPage } from './modules/cadastros/pages/DepartamentosPage';
+import { FiliaisPage } from './modules/cadastros/pages/FiliaisPage';
+import { InstrumentosPage } from './modules/cadastros/pages/InstrumentosPage';
+import { ParametrosPage } from './modules/cadastros/pages/ParametrosPage';
+import { TerceirizadasPage } from './modules/cadastros/pages/TerceirizadasPage';
 import { AuthProvider } from './modules/iam/context/AuthContext';
 import { ProtectedRoute } from './modules/iam/guards/ProtectedRoute';
 import { PublicOnlyRoute } from './modules/iam/guards/PublicOnlyRoute';
@@ -34,6 +40,14 @@ export function AppRoutes() {
           <Route path="/" element={<OverviewPage />} />
           <Route path="/perfil" element={<ProfilePage />} />
           <Route path="/acesso-negado" element={<ForbiddenPage />} />
+          <Route path="/cadastros" element={<CadastrosLayoutPage />}>
+            <Route index element={<Navigate to="/cadastros/instrumentos" replace />} />
+            <Route path="instrumentos" element={<InstrumentosPage />} />
+            <Route path="filiais" element={<FiliaisPage />} />
+            <Route path="departamentos" element={<DepartamentosPage />} />
+            <Route path="terceirizadas" element={<TerceirizadasPage />} />
+            <Route path="parametros" element={<ParametrosPage />} />
+          </Route>
           <Route path="/instrumentadores" element={<InstrumentadoresPage />} />
           <Route
             path="/instrumentadores/novo"

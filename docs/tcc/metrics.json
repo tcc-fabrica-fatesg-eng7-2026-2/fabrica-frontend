@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "project": "fabrica-frontend",
   "methodology": "Spec-Driven Development (GitHub Spec Kit)",
-  "updatedAt": "2026-12-01T19:08:55.278Z",
+  "updatedAt": "2026-12-01T20:09:19.910Z",
   "entries": [
     {
       "id": "LOG-1796145905792",
@@ -117,9 +117,28 @@
       "testsTotal": 32,
       "testsPassed": 32,
       "notes": "Specs completas 002, 003, 004 e 005 (32 docs SDD cobrindo 100% dos endpoints) + Dockerfile non-root, Nginx, docker-compose.yml e ADR-003"
+    },
+    {
+      "id": "LOG-1796155759908",
+      "timestamp": "2026-12-01T20:09:19.908Z",
+      "date": "2026-12-01",
+      "spec": "002-cadastros-equipamentos-importacao",
+      "phase": "implement",
+      "model": "Gemini (Antigravity CLI)",
+      "estimationMode": "reported",
+      "prompts": 1,
+      "inputTokens": 88482,
+      "outputTokens": 61853,
+      "cachedTokens": 7110933,
+      "reasoningTokens": 0,
+      "totalTokens": 150335,
+      "artifacts": 35,
+      "testsTotal": 43,
+      "testsPassed": 43,
+      "notes": "Implementacao TDD completa da Spec 002 (21/21 tasks, 37 Vitest/RTL/MSW + 6 CLI, typecheck/lint/build OK)"
     }
   ],
   "transcriptCheckpoints": {
-    "0c16bed1-1e51-4052-8408-a0db64345cbb": 387
+    "0c16bed1-1e51-4052-8408-a0db64345cbb": 465
   }
 }
