@@ -1,5 +1,5 @@
-import { AlertCircle, CheckCircle2, Info, AlertTriangle } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { AlertCircle, AlertTriangle, Check, CheckCircle2, Copy, Info } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import { Button } from './Button';
 
 type AlertVariant = 'error' | 'warning' | 'info' | 'success';
@@ -43,6 +43,18 @@ export function Alert({
   children,
 }: AlertProps) {
   const { container, icon: Icon } = STYLES[variant];
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyCorrelationId = async () => {
+    if (!correlationId) return;
+    try {
+      await navigator.clipboard?.writeText(correlationId);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <div
@@ -55,9 +67,28 @@ export function Alert({
           {title && <p className="font-semibold">{title}</p>}
           <p>{message}</p>
           {correlationId && (
-            <p className="font-mono text-xs opacity-80">
-              Código de correlação: <span>{correlationId}</span>
-            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              <p className="font-mono text-xs opacity-80">
+                Código de correlação: <span>{correlationId}</span>
+              </p>
+              <button
+                type="button"
+                onClick={() => void handleCopyCorrelationId()}
+                className="inline-flex items-center gap-1 rounded border border-current/25 bg-white/70 px-2 py-0.5 text-xs font-medium transition-colors hover:bg-white"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3 w-3" aria-hidden="true" />
+                    Copiado!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3" aria-hidden="true" />
+                    Copiar código
+                  </>
+                )}
+              </button>
+            </div>
           )}
           {children}
         </div>

@@ -167,3 +167,20 @@ Registro cronológico e auditável de cada fase executada com o **GitHub Spec Ki
   - `npm run build`: PASS (`vite build`)
   - `npm run tcc:test`: **6/6 PASS** (**54/54** testes totais)
 - **Próxima fase prevista:** Merge dos PRs #6 e #7 → `/speckit-implement` da Spec `005-hardening-observabilidade-e2e` (PR #8).
+
+---
+
+## 2026-12-01 — Spec `005-hardening-observabilidade-e2e` — Fase `/speckit-implement` e Consolidação Final TCC
+
+- **Branch (PR #8):** `feat/005-hardening-observabilidade-e2e` (criada a partir da `main` `c2dc360` após merge dos PRs #6 e #7)
+- **Escopo implementado (`7/7` tarefas marcadas `[X]` em `tasks.md`):**
+  - **US1 (`ErrorBoundary` & Observabilidade):** `src/shared/components/ErrorBoundary.tsx` envolvendo a raiz em `src/App.tsx` (capturando falhas de renderização sem vazar stack trace ou credenciais, com ações `Tentar novamente` e `Voltar ao início`), além do botão `"Copiar código"` com confirmação visual imediata (`Copiado!`) para `X-Correlation-Id` em `src/shared/components/ui/Alert.tsx` e testes unitários em `tests/unit/errorBoundary.test.tsx`.
+  - **US2 (Containerização de Produção):** Auditoria dos artefatos Docker non-root (`Dockerfile` multi-stage `node:22-alpine` → `nginxinc/nginx-unprivileged:1.27-alpine` UID 101, `.dockerignore`, `infra/nginx.conf` com SPA fallback + `/healthz` + headers de segurança e `docker-compose.yml` porta `3000:8080`) com validação automatizada adicionada no CI (`docker-build`).
+  - **US3 (CI & Regressão Ponta a Ponta):** Pipeline GitHub Actions em `.github/workflows/ci.yml` executando `npm ci`, `typecheck`, `lint`, `test`, `build`, `tcc:test` e `docker build`; e suíte de regressão contínua em `tests/integration/endToEndRegression.test.tsx` percorrendo Login → Cadastros → Painel/Monitoramento → Agendamentos → Certificados → Integrações → Notificações/Canais → Logout em uma única jornada integrada.
+- **Quality Gates finais verificados:**
+  - `npm run typecheck`: PASS (`0` erros)
+  - `npm run lint`: PASS (`0` erros / `0` warnings)
+  - `npm test`: **51/51 PASS** (`21/21` suítes unitárias + integração + regressão E2E com MSW v2)
+  - `npm run build`: PASS (`vite build`)
+  - `npm run tcc:test`: **6/6 PASS** (**57/57** testes totais)
+- **Fechamento do Roadmap SDD (`Specs 000–005`):** 100% das 5 Specs implementadas, 100% dos endpoints dos 5 microserviços do `fabrica-backend` cobertos via `api-gateway:8080`, 0 retrabalhos de requisito pós-código e rastreabilidade completa de tokens reais consolidada em `docs/tcc/metrics.json`, `docs/tcc/metrics.csv` e `docs/tcc/04-metricas-consumo-e-qualidade.md`.

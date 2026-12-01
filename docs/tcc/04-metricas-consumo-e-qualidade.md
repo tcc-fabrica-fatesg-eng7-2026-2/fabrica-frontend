@@ -1,21 +1,21 @@
 # Métricas de Consumo de Tokens e Qualidade — `fabrica-frontend` (TCC)
 
 > **Arquivo gerado automaticamente** a partir de `docs/tcc/metrics.json` por `scripts/tcc-token-tracker.mjs`.
-> Última atualização: `2026-12-01T20:55:57.898Z`
+> Última atualização: `2026-12-01T22:15:26.046Z`
 
 ## 1. Resumo Consolidado
 
 | Indicador | Valor Acumulado |
 |---|---:|
-| Sessões / Marcos SDD registrados | 9 |
-| Total de Prompts trocados | 12 |
-| Tokens de Entrada (Input) | 1.952.976 |
-| Tokens de Saída (Output) | 367.421 |
-| Tokens em Cache (Cached — informativo) | 31.633.926 |
+| Sessões / Marcos SDD registrados | 10 |
+| Total de Prompts trocados | 13 |
+| Tokens de Entrada (Input) | 1.995.587 |
+| Tokens de Saída (Output) | 380.690 |
+| Tokens em Cache (Cached — informativo) | 33.381.871 |
 | Tokens de Raciocínio (Reasoning) | 0 |
-| **Total de Tokens Computados (Input + Output + Reasoning)** | **2.320.397** |
-| Artefatos criados/atualizados | 199 |
-| Última suíte de testes registrada | 54/54 |
+| **Total de Tokens Computados (Input + Output + Reasoning)** | **2.376.277** |
+| Artefatos criados/atualizados | 210 |
+| Última suíte de testes registrada | 57/57 |
 
 ## 2. Consumo Acumulado por Spec
 
@@ -27,6 +27,7 @@
 | `002-cadastros-equipamentos-importacao` | 1 | 1 | 88.482 | 61.853 | 7.110.933 | 0 | **150.335** | 35 |
 | `003-painel-agendamentos-certificados` | 1 | 1 | 590.625 | 50.067 | 3.554.929 | 0 | **640.692** | 30 |
 | `004-integracoes-notificacoes` | 1 | 1 | 252.799 | 50.894 | 2.232.316 | 0 | **303.693** | 20 |
+| `005-hardening-observabilidade-e2e` | 1 | 1 | 42.611 | 13.269 | 1.747.945 | 0 | **55.880** | 11 |
 
 ## 3. Consumo Acumulado por Fase SDD
 
@@ -36,7 +37,7 @@
 | `specify` | 1 | 2 | 153.412 | 25.424 | 0 | **178.836** | 6 |
 | `plan` | 2 | 4 | 218.539 | 66.168 | 0 | **284.707** | 45 |
 | `tasks` | 1 | 1 | 55.283 | 16.500 | 0 | **71.783** | 2 |
-| `implement` | 4 | 4 | 1.336.736 | 227.460 | 0 | **1.564.196** | 137 |
+| `implement` | 5 | 5 | 1.379.347 | 240.729 | 0 | **1.620.076** | 148 |
 
 ## 4. Histórico Cronológico Detalhado
 
@@ -51,6 +52,7 @@
 | 2026-12-01 | `002-cadastros-equipamentos-importacao` | `implement` | Gemini (Antigravity CLI) | `reported` | 1 | 88.482 | 61.853 | 7.110.933 | 0 | **150.335** | 35 | 43/43 | Implementacao TDD completa da Spec 002 (21/21 tasks, 37 Vitest/RTL/MSW + 6 CLI, typecheck/lint/build OK) |
 | 2026-12-01 | `003-painel-agendamentos-certificados` | `implement` | Gemini (Antigravity CLI) | `reported` | 1 | 590.625 | 50.067 | 3.554.929 | 0 | **640.692** | 30 | 49/49 | Implementacao TDD completa da Spec 003 (19/19 tasks, Painel, Agendamentos, Certificados e PDF Blob) |
 | 2026-12-01 | `004-integracoes-notificacoes` | `implement` | Gemini (Antigravity CLI) | `reported` | 1 | 252.799 | 50.894 | 2.232.316 | 0 | **303.693** | 20 | 54/54 | Implementacao TDD completa da Spec 004 (13/13 tasks, Integracoes Metrika/ERP, Notificacoes e Canais Externos) |
+| 2026-12-01 | `005-hardening-observabilidade-e2e` | `implement` | Gemini (Antigravity CLI) | `reported` | 1 | 42.611 | 13.269 | 1.747.945 | 0 | **55.880** | 11 | 57/57 | Implementacao TDD completa da Spec 005 (7/7 tasks: ErrorBoundary, copia X-Correlation-Id, CI GitHub Actions com Docker build, regressao E2E e consolidacao final TCC) |
 
 ## 5. Metodologia de Contabilização (Rigor Acadêmico)
 
