@@ -1,0 +1,2 @@
+id,timestamp,date,spec,phase,model,estimationMode,prompts,inputTokens,outputTokens,cachedTokens,reasoningTokens,totalTokens,artifacts,testsTotal,testsPassed,notes
+LOG-1796145905792,2026-12-01T17:25:05.792Z,2026-12-01,000-base-sdd,constitution,Gemini (Antigravity CLI),estimated,2,16500,6800,0,2200,25500,9,4,4,"Instalacao oficial Spec Kit 1.4.7.dev0 (agy), Constitution v1.0.0, docs/tcc e CLI tcc-token-tracker"
