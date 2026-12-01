@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info:
+  title: Fabrica Frontend — Contratos Spec 004 (Integration + Notification Services via API Gateway)
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: API Gateway (VITE_API_BASE_URL)
+
+x-spa-routes:
+  protected:
+    - { path: /integracoes, component: IntegracoesPage, roles: [ADMINISTRADOR, INSTRUMENTADOR] }
+    - { path: /notificacoes, component: NotificacoesPage, roles: [ADMINISTRADOR, INSTRUMENTADOR] }
+
+paths:
+  /api/v1/integracoes/status:
+    get: { summary: Lista paginada de status de integração (filialId, agendamentoId, status, page, size) }
+  /api/v1/integracoes/logs:
+    get: { summary: Lista paginada de logs de auditoria externa e ERP (filialId, agendamentoId, tipoOperacao, sucesso, page, size) }
+  /api/v1/integracoes/sincronizar:
+    post: { summary: Dispara polling sob demanda para coleta de certificados no Metrika }
+  /api/v1/notificacoes:
+    get: { summary: Lista paginada de notificações (filialId, canal, status, tipoEvento, page, size) }
+  /api/v1/notificacoes/{id}/reenviar:
+    post: { summary: Reenvia notificação com status FALHA (somente ADMINISTRADOR) }
+  /api/v1/canais-notificacao:
+    get: { summary: Lista paginada de canais externos (segredo mascarado) }
+    post: { summary: Cadastra canal externo WEBHOOK ou EMAIL_EXTRA (somente ADMINISTRADOR) }
+  /api/v1/canais-notificacao/{id}:
+    patch: { summary: Atualiza canal externo (somente ADMINISTRADOR) }
+    delete: { summary: Inativa logicamente canal externo (somente ADMINISTRADOR) }

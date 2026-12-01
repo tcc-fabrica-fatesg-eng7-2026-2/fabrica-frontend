@@ -1,0 +1,40 @@
+openapi: 3.1.0
+info:
+  title: Fabrica Frontend — Contratos Spec 003 (Scheduling Service + PDF Proxy via API Gateway)
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: API Gateway (VITE_API_BASE_URL)
+
+x-spa-routes:
+  protected:
+    - { path: /painel, component: PainelVencimentosPage, roles: [ADMINISTRADOR, INSTRUMENTADOR] }
+    - { path: /agendamentos, component: AgendamentosPage, roles: [ADMINISTRADOR, INSTRUMENTADOR] }
+    - { path: /certificados, component: CertificadosPage, roles: [ADMINISTRADOR, INSTRUMENTADOR] }
+
+paths:
+  /api/v1/painel/vencimentos:
+    get: { summary: Lista paginada de vencimentos (filialId, departamentoId, situacaoPrazo, equipamentoCritico, q, page, size) }
+  /api/v1/instrumentos/{instrumentoId}/cronograma:
+    put: { summary: Atualiza data-base e último certificado de instrumento (requer rota específica no api-gateway -> scheduling-service) }
+  /api/v1/monitoramento/executar:
+    post: { summary: Dispara varredura sob demanda de vencimentos }
+  /api/v1/agendamentos:
+    get: { summary: Lista paginada de agendamentos (filialId, instrumentoId, status, page, size) }
+    post: { summary: Cria agendamento manual avulso }
+  /api/v1/agendamentos/{id}:
+    get: { summary: Detalhes do agendamento }
+  /api/v1/agendamentos/{id}/aprovar:
+    post: { summary: Aprova agendamento em PENDENTE_APROVACAO }
+  /api/v1/agendamentos/{id}/cancelar:
+    post: { summary: Cancela agendamento aberto com motivo obrigatório }
+  /api/v1/agendamentos/{id}/reenviar:
+    post: { summary: Reenvia comando Saga de agendamento em FALHA_INTEGRACAO }
+  /api/v1/certificados:
+    get: { summary: Lista paginada de certificados (filialId, instrumentoId, statusValidacao, q, page, size) }
+  /api/v1/certificados/{id}:
+    get: { summary: Detalhes do certificado }
+  /api/v1/certificados/{id}/validar:
+    post: { summary: Registra parecer APROVADO/REPROVADO (com reagendarCorretiva opcional) }
+  /api/v1/integracoes/{agendamentoId}/certificado/pdf:
+    get: { summary: Proxy autenticado retornando application/pdf + Content-Disposition (via Bearer + Blob) }
