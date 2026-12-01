@@ -1,21 +1,21 @@
 # Métricas de Consumo de Tokens e Qualidade — `fabrica-frontend` (TCC)
 
 > **Arquivo gerado automaticamente** a partir de `docs/tcc/metrics.json` por `scripts/tcc-token-tracker.mjs`.
-> Última atualização: `2026-12-01T20:09:19.910Z`
+> Última atualização: `2026-12-01T20:38:23.327Z`
 
 ## 1. Resumo Consolidado
 
 | Indicador | Valor Acumulado |
 |---|---:|
-| Sessões / Marcos SDD registrados | 7 |
-| Total de Prompts trocados | 10 |
-| Tokens de Entrada (Input) | 1.109.552 |
-| Tokens de Saída (Output) | 266.460 |
-| Tokens em Cache (Cached — informativo) | 25.846.681 |
+| Sessões / Marcos SDD registrados | 8 |
+| Total de Prompts trocados | 11 |
+| Tokens de Entrada (Input) | 1.700.177 |
+| Tokens de Saída (Output) | 316.527 |
+| Tokens em Cache (Cached — informativo) | 29.401.610 |
 | Tokens de Raciocínio (Reasoning) | 0 |
-| **Total de Tokens Computados (Input + Output + Reasoning)** | **1.376.012** |
-| Artefatos criados/atualizados | 149 |
-| Última suíte de testes registrada | 43/43 |
+| **Total de Tokens Computados (Input + Output + Reasoning)** | **2.016.704** |
+| Artefatos criados/atualizados | 179 |
+| Última suíte de testes registrada | 49/49 |
 
 ## 2. Consumo Acumulado por Spec
 
@@ -25,6 +25,7 @@
 | `001-fundacao-auth-iam` | 4 | 6 | 660.697 | 126.510 | 13.625.982 | 0 | **787.207** | 67 |
 | `002-005-roadmap-docker` | 1 | 2 | 171.367 | 46.228 | 3.929.600 | 0 | **217.595** | 38 |
 | `002-cadastros-equipamentos-importacao` | 1 | 1 | 88.482 | 61.853 | 7.110.933 | 0 | **150.335** | 35 |
+| `003-painel-agendamentos-certificados` | 1 | 1 | 590.625 | 50.067 | 3.554.929 | 0 | **640.692** | 30 |
 
 ## 3. Consumo Acumulado por Fase SDD
 
@@ -34,7 +35,7 @@
 | `specify` | 1 | 2 | 153.412 | 25.424 | 0 | **178.836** | 6 |
 | `plan` | 2 | 4 | 218.539 | 66.168 | 0 | **284.707** | 45 |
 | `tasks` | 1 | 1 | 55.283 | 16.500 | 0 | **71.783** | 2 |
-| `implement` | 2 | 2 | 493.312 | 126.499 | 0 | **619.811** | 87 |
+| `implement` | 3 | 3 | 1.083.937 | 176.566 | 0 | **1.260.503** | 117 |
 
 ## 4. Histórico Cronológico Detalhado
 
@@ -47,6 +48,7 @@
 | 2026-12-01 | `001-fundacao-auth-iam` | `implement` | Gemini (Antigravity CLI) | `reported` | 1 | 404.830 | 64.646 | 8.360.206 | 0 | **469.476** | 52 | 32/32 | Implementacao TDD completa da Spec 001 (35/35 tasks, 26 Vitest/RTL/MSW + 6 tracker CLI, typecheck/lint/build OK) |
 | 2026-12-01 | `002-005-roadmap-docker` | `plan` | Gemini (Antigravity CLI) | `reported` | 2 | 171.367 | 46.228 | 3.929.600 | 0 | **217.595** | 38 | 32/32 | Specs completas 002, 003, 004 e 005 (32 docs SDD cobrindo 100% dos endpoints) + Dockerfile non-root, Nginx, docker-compose.yml e ADR-003 |
 | 2026-12-01 | `002-cadastros-equipamentos-importacao` | `implement` | Gemini (Antigravity CLI) | `reported` | 1 | 88.482 | 61.853 | 7.110.933 | 0 | **150.335** | 35 | 43/43 | Implementacao TDD completa da Spec 002 (21/21 tasks, 37 Vitest/RTL/MSW + 6 CLI, typecheck/lint/build OK) |
+| 2026-12-01 | `003-painel-agendamentos-certificados` | `implement` | Gemini (Antigravity CLI) | `reported` | 1 | 590.625 | 50.067 | 3.554.929 | 0 | **640.692** | 30 | 49/49 | Implementacao TDD completa da Spec 003 (19/19 tasks, Painel, Agendamentos, Certificados e PDF Blob) |
 
 ## 5. Metodologia de Contabilização (Rigor Acadêmico)
 

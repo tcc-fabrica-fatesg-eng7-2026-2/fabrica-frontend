@@ -18,7 +18,7 @@ describe('US2 — Navegação Corporativa Adaptada ao Perfil e Filial', () => {
     expect(await screen.findByRole('heading', { name: /visão geral/i })).toBeInTheDocument();
     expect(screen.getAllByText('Administrador Global').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Acesso Global').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/em breve/i).length).toBeGreaterThanOrEqual(3);
+    expect(screen.getAllByText(/em breve/i).length).toBeGreaterThanOrEqual(1);
   });
 
   it('exibe Meu Perfil completo em modo leitura sem expor senha', async () => {

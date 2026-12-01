@@ -18,6 +18,26 @@ export interface HttpClientConfig {
   onSessionExpired?: () => void;
 }
 
+export interface BlobResponse {
+  blob: Blob;
+  filename: string | null;
+  correlationId: string;
+}
+
+function extractFilename(contentDisposition: string | null): string | null {
+  if (!contentDisposition) return null;
+  const utf8Match = /filename\*=UTF-8''([^;\n]+)/i.exec(contentDisposition);
+  if (utf8Match?.[1]) {
+    try {
+      return decodeURIComponent(utf8Match[1].trim());
+    } catch {
+      return utf8Match[1].trim();
+    }
+  }
+  const simpleMatch = /filename="?([^";\n]+)"?/i.exec(contentDisposition);
+  return simpleMatch?.[1]?.trim() ?? null;
+}
+
 function toSafeAbortSignal(signal?: AbortSignal): AbortSignal | undefined {
   if (!signal) return undefined;
   try {
@@ -216,8 +236,72 @@ export function createHttpClient(config: HttpClientConfig = {}) {
     return (await response.json()) as T;
   }
 
+  async function requestBlob(
+    path: string,
+    options: HttpRequestOptions = {},
+    isRetry = false
+  ): Promise<BlobResponse> {
+    const correlationId = generateCorrelationId();
+    const headers: Record<string, string> = {
+      'X-Correlation-Id': correlationId,
+      ...options.headers,
+    };
+
+    if (!options.skipAuth) {
+      const token = sessionStorageService.getAccessToken();
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+    }
+
+    let response: Response;
+    try {
+      const safeSignal = toSafeAbortSignal(options.signal);
+      response = await fetch(buildUrl(baseUrl, path, options.query), {
+        method: options.method ?? 'GET',
+        headers,
+        ...(safeSignal ? { signal: safeSignal } : {}),
+      });
+    } catch {
+      throw new ApiProblemError({
+        type: 'about:blank',
+        title: 'Falha de comunicação',
+        status: 0,
+        detail: 'Não foi possível baixar o arquivo da plataforma.',
+        correlationId,
+      });
+    }
+
+    if (response.status === 401 && !options.skipAuth && !options.skipRefresh && !isRetry) {
+      try {
+        await executeRefresh();
+        return await requestBlob(path, options, true);
+      } catch (refreshError) {
+        sessionStorageService.clear();
+        onSessionExpiredHandler?.();
+        throw refreshError;
+      }
+    }
+
+    if (!response.ok) {
+      if (response.status === 401 && isRetry) {
+        sessionStorageService.clear();
+        onSessionExpiredHandler?.();
+      }
+      throw await parseErrorResponse(response, correlationId);
+    }
+
+    const blob = await response.blob();
+    return {
+      blob,
+      filename: extractFilename(response.headers.get('Content-Disposition')),
+      correlationId: response.headers.get('X-Correlation-Id') ?? correlationId,
+    };
+  }
+
   return {
     request,
+    requestBlob,
     setOnSessionExpired,
   };
 }

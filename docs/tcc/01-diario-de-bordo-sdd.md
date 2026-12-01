@@ -126,3 +126,23 @@ Registro cronológico e auditável de cada fase executada com o **GitHub Spec Ki
   - `npm run build`: PASS (`2.07s`)
   - `npm run tcc:test`: **6/6 PASS** (`43/43` testes totais)
 - **Próxima fase prevista:** Merge do PR #5 → `/speckit-implement` da Spec `003-painel-agendamentos-certificados` (PR #6).
+
+---
+
+## 2026-12-01 — Spec `003-painel-agendamentos-certificados` — Fase `/speckit-implement` (TDD Completo)
+
+- **Branch (PR #6):** `feat/003-painel-agendamentos-certificados` (criada a partir da `main` `93a99f7` após merge do PR #5)
+- **Escopo implementado (`19/19` tarefas marcadas `[X]` em `tasks.md`):**
+  - Extensão de `src/shared/http/httpClient.ts` com `requestBlob` (`Authorization: Bearer`, `X-Correlation-Id`, refresh *single-flight*, extração de nome de arquivo via `Content-Disposition` e parse RFC 7807 em respostas de erro) + teste unitário em `tests/unit/httpClient.test.ts`.
+  - Módulo completo `src/modules/agendamentos/` (`types`, `schemas` Zod, 3 clientes REST `painelApi`/`agendamentosApi`/`certificadosApi`, 3 hooks TanStack Query, 7 modais de fluxo e 3 páginas: `PainelVencimentosPage`, `AgendamentosPage` e `CertificadosPage`), além de atalhos diretos na `OverviewPage` e ativação das rotas `/painel`, `/agendamentos` e `/certificados` no `AppShell`.
+  - **US1 (Painel & Monitoramento):** Filtros por filial/status/busca, ajuste de cronograma base (`PUT /api/v1/instrumentos/{id}/cronograma`) e disparo manual do monitoramento sob demanda (`POST /api/v1/monitoramento/executar`) com resumo de vencidos e agendamentos gerados.
+  - **US2 (Agendamentos):** Criação manual (`201`/`409`), aprovação de pendentes (`PENDENTE_APROVACAO`), reenvio em caso de falha (`FALHA_INTEGRACAO`), cancelamento com motivo obrigatório (`3..500` caracteres) e ações estritamente condicionadas ao status atual.
+  - **US3 (Certificados & PDF Autenticado):** Listagem, download seguro de PDF autenticado via `Bearer` + `Blob` (sem exposição de JWT em URLs), validação metrológica (`APROVADO` ou `REPROVADO` com opção `reagendarCorretiva` exibindo o ID do agendamento corretivo) e bloqueio de revalidação pós-parecer.
+  - Handlers MSW v2 (`src/test/msw/schedulingHandlers.ts`) com resposta binária `application/pdf` e 4 novas suítes de testes (`schedulingSchemas`, `painelMonitoramento`, `agendamentosLifecycle`, `certificadosValidacaoPdf`).
+- **Quality Gates verificados:**
+  - `npm run typecheck`: PASS (`0` erros)
+  - `npm run lint`: PASS (`0` erros / `0` warnings)
+  - `npm test`: **43/43 PASS** (`16/16` suítes com MSW v2 em `9.88s`)
+  - `npm run build`: PASS (`vite build` em `2.02s`)
+  - `npm run tcc:test`: **6/6 PASS** (`49/49` testes totais)
+- **Próxima fase prevista:** Merge do PR #6 → `/speckit-implement` da Spec `004-integracoes-notificacoes` (PR #7).

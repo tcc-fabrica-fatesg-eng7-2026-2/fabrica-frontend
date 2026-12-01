@@ -28,14 +28,15 @@ interface ActiveNavItem {
 
 const ACTIVE_NAV_ITEMS: ActiveNavItem[] = [
   { to: '/', label: 'Visão Geral', icon: LayoutDashboard, end: true },
+  { to: '/painel', label: 'Painel de Vencimentos', icon: Activity },
+  { to: '/agendamentos', label: 'Agendamentos', icon: CalendarClock },
+  { to: '/certificados', label: 'Certificados', icon: FileCheck2 },
   { to: '/cadastros', label: 'Filiais e Equipamentos', icon: Building2 },
   { to: '/instrumentadores', label: 'Instrumentadores', icon: Users },
   { to: '/perfil', label: 'Meu Perfil', icon: UserCircle2 },
 ];
 
 const UPCOMING_NAV_ITEMS = [
-  { label: 'Painel e Agendamentos', icon: CalendarClock, spec: 'Spec 003' },
-  { label: 'Certificados', icon: FileCheck2, spec: 'Spec 003' },
   { label: 'Integrações e Notificações', icon: Bell, spec: 'Spec 004' },
 ];
 
