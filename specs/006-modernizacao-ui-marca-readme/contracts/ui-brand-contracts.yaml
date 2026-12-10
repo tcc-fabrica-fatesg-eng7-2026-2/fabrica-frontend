@@ -1,0 +1,90 @@
+# UI, Brand & Documentation Contracts — Spec 006
+version: "1.0.0"
+feature: "006-modernizacao-ui-marca-readme"
+
+brand_assets:
+  favicon:
+    path: "public/favicon.svg"
+    html_link: '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />'
+    format: "image/svg+xml"
+  logo_component:
+    path: "src/shared/components/BrandLogo.tsx"
+    variants: ["full", "mark"]
+    themes: ["dark", "light"]
+    sizes: ["sm", "md", "lg"]
+    accessibility:
+      svg_role: "img"
+      aria_label: "Logotipo Fábrica Calibração"
+
+login_screen_contract:
+  route: "/login"
+  layout: "split-screen-desktop-responsive-mobile"
+  regions:
+    left_institutional_panel:
+      visibility: "desktop (lg:flex)"
+      contains:
+        - "BrandLogo (variant=full, theme=dark)"
+        - "Institutional headline and platform summary"
+        - "Operational highlights (Vencimentos, Certificados PDF, RBAC Multi-Filial)"
+    right_auth_panel:
+      background_class: "bg-login-grid"
+      contains:
+        - "Mobile compact BrandLogo (lg:hidden)"
+        - "Heading: Acesso ao Sistema"
+        - "HealthBadge (GET /api/v1/health + retry)"
+        - "Session expired / RFC 7807 Alerts with X-Correlation-Id"
+        - "Login & Senha fields with toggle password visibility and Entrar button"
+
+app_shell_contract:
+  navigation_groups:
+    - id: "operacao"
+      label: "Operação Metrológica"
+      routes: ["/", "/painel", "/agendamentos", "/certificados"]
+    - id: "cadastros"
+      label: "Cadastros & Infraestrutura"
+      routes: ["/cadastros", "/integracoes", "/notificacoes"]
+    - id: "governanca"
+      label: "Governança & Conta"
+      routes: ["/instrumentadores", "/perfil"]
+  desktop_collapse_control:
+    button_labels:
+      expanded: "Recolher menu lateral"
+      collapsed: "Expandir menu lateral"
+    persistence_key: "fabrica.ui.sidebarCollapsed"
+    collapsed_accessibility: "Each NavLink preserves accessible name via aria-label and native title"
+  mobile_drawer_control:
+    open_label: "Abrir menu"
+    close_label: "Fechar menu"
+
+overview_home_contract:
+  route: "/"
+  reused_read_endpoints_via_gateway:
+    - "GET /api/v1/health"
+    - "GET /api/v1/painel/vencimentos"
+    - "GET /api/v1/agendamentos?status=PENDENTE_APROVACAO"
+    - "GET /api/v1/certificados?statusValidacao=AGUARDANDO_VALIDACAO"
+  sections:
+    - "Executive Welcome Header + HealthBadge"
+    - "Operator Context Cards (Perfil, Escopo de Filial, Matrícula)"
+    - "Operational KPI Cards with graceful error fallback"
+    - "Quick-Access Grid covering all 8 active modules"
+
+readme_tcc_contract:
+  path: "README.md"
+  required_sections:
+    - "Visão Geral & Contexto do TCC I"
+    - "Problema Industrial & Alinhamento AN-NR-MAN-1001"
+    - "Arquitetura & Comunicação via API Gateway"
+    - "Stack Tecnológica"
+    - "Metodologia Spec-Driven Development (SDD) & GitHub Spec Kit"
+    - "Rastreabilidade Acadêmica & Métricas Empíricas"
+    - "Módulos da Plataforma & Matriz RBAC"
+    - "Estrutura de Diretórios"
+    - "Como Executar (Desenvolvimento Local & Docker)"
+    - "Qualidade, Testes Automatizados & Pipeline CI"
+    - "Integrantes do TCC"
+  required_team_members:
+    - "Daniel Douglas Melo Gomes Neto"
+    - "José Carlos Vaz Felipe"
+    - "Lucas Alves dos Reis"
+    - "Pedro Henrique Pereira Medeiros Spíndola"

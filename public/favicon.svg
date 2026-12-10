@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fc-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="55%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#0891b2" />
+    </linearGradient>
+    <linearGradient id="fc-arc" x1="16" y1="44" x2="48" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93c5fd" />
+      <stop offset="60%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#fc-bg)" />
+  <rect x="3" y="3" width="58" height="58" rx="14" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5" />
+  <!-- Arco graduado do mostrador metrológico -->
+  <path
+    d="M17.5 43.5 A18 18 0 1 1 46.5 43.5"
+    stroke="url(#fc-arc)"
+    stroke-width="3.75"
+    stroke-linecap="round"
+  />
+  <!-- Marcações de precisão -->
+  <line x1="32" y1="12.5" x2="32" y2="16.5" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="16.5" y1="24" x2="20" y2="25.8" stroke="#bfdbfe" stroke-width="2" stroke-linecap="round" />
+  <line x1="47.5" y1="24" x2="44" y2="25.8" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" />
+  <!-- Ponteiro de calibração -->
+  <path d="M32 36 L42.5 23.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Pivô central -->
+  <circle cx="32" cy="36" r="4.5" fill="#ffffff" />
+  <circle cx="32" cy="36" r="2" fill="#1d4ed8" />
+  <!-- Base de alinhamento metrológico -->
+  <line x1="22" y1="48" x2="42" y2="48" stroke="#bae6fd" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Indicador de conformidade -->
+  <circle cx="47.5" cy="18.5" r="3" fill="#34d399" />
+</svg>

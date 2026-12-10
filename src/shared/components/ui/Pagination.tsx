@@ -22,10 +22,10 @@ export function Pagination({
   const currentDisplay = page + 1;
 
   return (
-    <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 sm:flex-row">
+    <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 bg-slate-50/70 px-4 py-3 text-sm text-slate-600 sm:flex-row">
       <div className="flex items-center gap-3">
         <span>
-          Total: <strong className="text-slate-900">{totalElements}</strong> registro
+          Total: <strong className="font-semibold text-slate-900">{totalElements}</strong> registro
           {totalElements === 1 ? '' : 's'}
         </span>
         {onSizeChange && (
@@ -35,7 +35,7 @@ export function Pagination({
               aria-label="Itens por página"
               value={size}
               onChange={(e) => onSizeChange(Number(e.target.value))}
-              className="rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-900"
+              className="rounded-lg border border-slate-300/90 bg-white px-2 py-1 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
             >
               <option value={10}>10</option>
               <option value={20}>20</option>
